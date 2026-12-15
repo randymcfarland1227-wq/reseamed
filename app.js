@@ -8,9 +8,9 @@ const store = {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const ICONS = {
-  tote: `<svg viewBox="0 0 64 64"><path d="M14 24h36l-3 30H17z" fill="#dfe6f0" stroke="#2d4a73" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 24c0-12 16-12 16 0" fill="none" stroke="#2d4a73" stroke-width="2.5"/><path d="M32 26v26" stroke="#b5543a" stroke-width="1.5" stroke-dasharray="3 2"/></svg>`,
-  hoodie: `<svg viewBox="0 0 64 64"><path d="M22 14c2-6 18-6 20 0l10 8 6 16-7 3-4-9v26H17V32l-4 9-7-3 6-16z" fill="#f1dcd3" stroke="#b5543a" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 44h16M32 20v38M17 30h30" stroke="#b5543a" stroke-width="1.2" opacity=".6"/></svg>`,
-  quilt: `<svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="3" fill="#fbf8f2" stroke="#2d4a73" stroke-width="2.5"/><g fill="#dfe6f0" stroke="#2d4a73" stroke-width="1"><rect x="13" y="13" width="17" height="17"/><rect x="34" y="13" width="17" height="17"/><rect x="13" y="34" width="17" height="17"/><rect x="34" y="34" width="17" height="17"/></g><circle cx="21.5" cy="21.5" r="4" fill="#b5543a"/><rect x="38" y="38" width="9" height="9" fill="#b5543a"/></svg>`,
+  tote: `<svg viewBox="0 0 64 64"><path d="M14 24h36l-3 30H17z" fill="#dfe6f0" stroke="#23395d" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 24c0-12 16-12 16 0" fill="none" stroke="#23395d" stroke-width="2.5"/><path d="M32 26v26" stroke="#a8740f" stroke-width="1.5" stroke-dasharray="3 2"/></svg>`,
+  hoodie: `<svg viewBox="0 0 64 64"><path d="M22 14c2-6 18-6 20 0l10 8 6 16-7 3-4-9v26H17V32l-4 9-7-3 6-16z" fill="#f6e7c4" stroke="#a8740f" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 44h16M32 20v38M17 30h30" stroke="#a8740f" stroke-width="1.2" opacity=".6"/></svg>`,
+  quilt: `<svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="3" fill="#fbf8f2" stroke="#23395d" stroke-width="2.5"/><g fill="#dfe6f0" stroke="#23395d" stroke-width="1"><rect x="13" y="13" width="17" height="17"/><rect x="34" y="13" width="17" height="17"/><rect x="13" y="34" width="17" height="17"/><rect x="34" y="34" width="17" height="17"/></g><circle cx="21.5" cy="21.5" r="4" fill="#a8740f"/><rect x="38" y="38" width="9" height="9" fill="#a8740f"/></svg>`,
 };
 
 /* ---------- state ---------- */
@@ -41,7 +41,7 @@ function renderLibrary() {
   const rows = PROJECTS.map((p) => {
     const { n, done } = progress(p);
     const fields = Object.entries(p.fields).map(([k, v]) => `<span>${k}: <b>${esc(v)}</b></span>`).join('');
-    return `<a class="entry" href="#/${p.id}">
+    return `<a class="entry" href="#${p.id}">
       <div class="icon">${ICONS[p.icon]}</div>
       <div><h2>${esc(p.name)}</h2><div class="sub">${esc(p.sub)}</div><div class="fields">${fields}</div></div>
       <div class="prog">${done ? `${done} of ${n} steps` : `${n} steps`}<div class="bar"><i style="width:${(done / n) * 100}%"></i></div></div>
@@ -81,11 +81,11 @@ function renderProject(p) {
   const pats = p.patterns.map((x) => {
     const pat = buildPattern(x.id, st), pages = tilePattern(pat).pages + 1;
     return `<div class="pat"><h3>${esc(x.name)}</h3><p>${esc(x.desc)} ${pages} page${pages > 1 ? 's' : ''}, letter.</p>
-      <a class="btn" href="#/print/${p.id}/${x.id}">Open printable</a></div>`;
+      <a class="btn" href="#print-${p.id}-${x.id}">Open printable</a></div>`;
   }).join('');
 
   app.innerHTML = `
-    <a class="back" href="#/">← Library</a>
+    <a class="back" href="#library">← Library</a>
     <div class="p-head"><h1>${esc(p.name)}</h1><p class="sub">${esc(p.sub)}</p></div>
     ${switcher}
     <div class="glance">${glance}</div>
@@ -129,7 +129,7 @@ function renderPrint(p, id) {
   document.title = meta.name + ' pattern · Reseamed';
   document.body.classList.add('sheets-mode');
   app.innerHTML = `
-    <a class="back" href="#/${p.id}">← ${esc(p.name)}</a>
+    <a class="back" href="#${p.id}">← ${esc(p.name)}</a>
     <div class="print-bar"><h1>${esc(p.name)}: ${esc(meta.name)}</h1>
       <ol><li>Print with scale at <b>100%</b> or <b>Actual size</b> (not “Fit to page”).</li>
       <li>Measure the 2″ test square on page 1.</li>
@@ -141,7 +141,8 @@ function renderPrint(p, id) {
 /* ---------- router ---------- */
 function route() {
   document.body.classList.remove('sheets-mode');
-  const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  const h = location.hash.replace(/^#\/?/, '');
+  const parts = h.startsWith('print-') ? ['print', ...h.slice(6).split('-')] : h.split('/').filter(Boolean);
   const find = (id) => PROJECTS.find((x) => x.id === id);
   if (parts[0] === 'print' && find(parts[1])) renderPrint(find(parts[1]), parts[2]);
   else if (find(parts[0])) renderProject(find(parts[0]));

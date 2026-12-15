@@ -1,16 +1,17 @@
 :root{
-  --canvas:#f3eee4; --paper:#fbf8f2; --ink:#1f2633; --muted:#5f6675;
-  --denim:#2d4a73; --denim-soft:#dfe6f0; --thread:#b5543a; --line:#d9d0bf;
+  --canvas:#eef1f5; --paper:#ffffff; --ink:#141a24; --muted:#556070;
+  --denim:#23395d; --denim-soft:#dde4ee; --thread:#a8740f; --gold:#e0a82e; --line:#cfd6e0;
   --ok:#3d7a4f;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--canvas);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif}
 a{color:var(--denim)}
-h1,h2,h3,.brand{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.01em}
-.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:18px 24px;border-bottom:2px dashed var(--line)}
-.brand{font-size:26px;color:var(--ink);text-decoration:none}
-.tag{color:var(--muted);font-size:14px}
+h1,h2,h3,.brand{font-family:Archivo,Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.01em}
+.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:20px 24px 22px;background:var(--denim);position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:7px;border-bottom:2px dashed var(--gold)}
+.brand{font-size:28px;color:#fff;text-decoration:none}
+.tag{color:#c9d3e2;font-size:14px}
 main{max-width:920px;margin:0 auto;padding:24px 20px 80px}
 
 /* Library */
@@ -21,7 +22,7 @@ main{max-width:920px;margin:0 auto;padding:24px 20px 80px}
   border-radius:14px;padding:18px 20px;text-decoration:none;color:inherit;position:relative;
   box-shadow:0 1px 0 rgba(0,0,0,.04)}
 .entry::after{content:"";position:absolute;inset:6px;border:1.5px dashed var(--line);border-radius:10px;pointer-events:none}
-.entry:hover::after{border-color:var(--thread)}
+.entry:hover::after{border-color:var(--gold)}
 .entry .icon{width:64px;height:64px}
 .entry h2{margin:0;font-size:21px}
 .entry .sub{color:var(--muted);font-size:14px;margin:2px 0 8px}
@@ -60,7 +61,7 @@ table.cut tr:last-child td{border-bottom:0}
 .inputs .reset{align-self:flex-end;background:none;border:0;color:var(--denim);cursor:pointer;font:inherit;font-size:13px;padding:8px 0}
 .note{font-size:14px;color:var(--muted);margin:8px 0 0}
 
-.phase{font-family:Fraunces,Georgia,serif;font-size:17px;margin:22px 0 8px;color:var(--denim)}
+.phase{font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:17px;margin:22px 0 8px;color:var(--denim)}
 ol.steps{list-style:none;margin:0;padding:0}
 ol.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 ol.steps li:last-child{border-bottom:0}

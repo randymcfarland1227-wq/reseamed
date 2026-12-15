@@ -63,15 +63,15 @@ table.cut tr:last-child td{border-bottom:0}
 
 .phase{font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:17px;margin:22px 0 8px;color:var(--denim)}
 ol.steps{list-style:none;margin:0;padding:0}
-ol.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-ol.steps li:last-child{border-bottom:0}
+ol.steps > li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+ol.steps > li:last-child{border-bottom:0}
 ol.steps input{width:20px;height:20px;margin-top:3px;accent-color:var(--denim);cursor:pointer}
 ol.steps .t{font-weight:600}
 ol.steps .n{color:var(--muted);font-weight:500}
 ol.steps .d{margin:2px 0 0}
 ol.steps .f{margin:6px 0 0;font-size:14px;color:var(--thread)}
 ol.steps .f::before{content:"Finish: ";font-weight:600}
-ol.steps li.done .t,ol.steps li.done .d{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+ol.steps > li.done .t,ol.steps > li.done .d{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
 
 .pats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .pat{background:var(--paper);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
@@ -106,7 +106,7 @@ ol.steps li.done .t,ol.steps li.done .d{color:var(--muted);text-decoration:line-
   .sheets{display:block}
   .sheet{box-shadow:none;page-break-after:always;break-after:page;zoom:1}
   .pats-wrap,.inputs .reset,.path-switch{display:none!important}
-  ol.steps li{break-inside:avoid}
+  ol.steps > li{break-inside:avoid}
 }
 
 /* Header nav */

@@ -9,7 +9,7 @@ const C = {
 const r1 = (n) => Math.round(n * 10) / 10;
 const R = (x, y, w, h, fill, extra = '') => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" fill="${fill}" stroke="${C.ink}" stroke-width="1" ${extra}/>`;
 const P = (d, fill = 'none', extra = '') => `<path d="${d}" fill="${fill}" stroke="${C.ink}" stroke-width="1" stroke-linejoin="round" ${extra}/>`;
-const S = (d) => `<path d="${d}" fill="none" stroke="${C.st}" stroke-width="1.8" stroke-dasharray="4 2.5" stroke-linecap="round"/>`;
+const SW = (d) => `<path d="${d}" fill="none" stroke="${C.st}" stroke-width="1.8" stroke-dasharray="4 2.5" stroke-linecap="round"/>`;
 const F = (d) => `<path d="${d}" fill="none" stroke="${C.fold}" stroke-width="1.4" stroke-dasharray="6 2 1.5 2"/>`;
 const L = (d, col, w = 5) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const T = (x, y, t, o = {}) => `<text x="${r1(x)}" y="${r1(y)}" font-size="${o.s || 9}" text-anchor="${o.a || 'middle'}" fill="${o.c || C.ink}" font-family="Inter,Arial,sans-serif" ${o.b ? 'font-weight="700"' : ''}>${t}</text>`;
@@ -20,7 +20,7 @@ function A(x1, y1, x2, y2, col = C.ink) {
 }
 const iron = (x, y) => `<path d="M${x} ${y}h44v-5q0-15-24-15h-9q-11 0-11 20z" fill="${C.gray}" stroke="${C.ink}"/><path d="M${x + 14} ${y - 20}v-5h20v5" fill="none" stroke="${C.ink}" stroke-width="2"/>`;
 const clip = (x, y) => `<rect x="${x - 3}" y="${y - 5}" width="6" height="10" rx="1.5" fill="${C.ink}"/>`;
-const zig = (x1, x2, y1, y2, step = 4) => { let d = `M${x1} ${y1}`; let k = 0; for (let y = y1 + step; y <= y2; y += step) d += ` L${k++ % 2 ? x1 : x2} ${y}`; return S(d); };
+const zig = (x1, x2, y1, y2, step = 4) => { let d = `M${x1} ${y1}`; let k = 0; for (let y = y1 + step; y <= y2; y += step) d += ` L${k++ % 2 ? x1 : x2} ${y}`; return SW(d); };
 const defs = `<defs>
   <pattern id="rs-plaid" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#efe1c6"/><rect x="0" width="8" height="24" fill="#4a6a96" opacity=".45"/><rect y="0" width="24" height="8" fill="#4a6a96" opacity=".45"/><rect x="15" width="2" height="24" fill="#b3261e" opacity=".8"/><rect y="15" width="24" height="2" fill="#b3261e" opacity=".8"/></pattern>
   <pattern id="rs-rib" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#dbe3ee"/><rect width="2" height="4" fill="#b7c5d9"/></pattern>
@@ -51,14 +51,14 @@ const FIGS = {
       R(24, 22, 112, 70, C.a) + R(20, 18, 112, 70, C.aw) + clip(132, 30) + clip(132, 53) + clip(132, 76) + T(70, 56, 'wrong side up', { c: C.mute })],
     ['Raw edge on the ½″ line of the throat plate. Watch the edge on the line, not the needle.',
       `<rect width="160" height="110" fill="#e4e8ee"/>` + [92, 100, 108, 116].map((x) => `<line x1="${x}" y1="8" x2="${x}" y2="102" stroke="${C.mute}" stroke-width="${x === 108 ? 1.6 : .7}"/>`).join('') +
-      T(108, 7, '½″', { s: 8 }) + R(6, 16, 102, 90, C.aw) + `<circle cx="60" cy="40" r="3" fill="${C.ink}"/>` + S('M60 44 V104') + A(126, 60, 110, 60) + T(140, 63, 'here', { s: 9, b: 1 })],
+      T(108, 7, '½″', { s: 8 }) + R(6, 16, 102, 90, C.aw) + `<circle cx="60" cy="40" r="3" fill="${C.ink}"/>` + SW('M60 44 V104') + A(126, 60, 110, 60) + T(140, 63, 'here', { s: 9, b: 1 })],
     ['Lock both ends: 3 stitches forward, 3 back, then sew on. Same at the end.',
-      R(10, 30, 140, 50, C.aw) + S('M22 56 H138') + S('M22 51 H36') + A(22, 44, 38, 44) + A(38, 38, 22, 38) + S('M124 51 H138') + T(80, 96, 'or use the lock-stitch button', { c: C.mute })],
+      R(10, 30, 140, 50, C.aw) + SW('M22 56 H138') + SW('M22 51 H36') + A(22, 44, 38, 44) + A(38, 38, 22, 38) + SW('M124 51 H138') + T(80, 96, 'or use the lock-stitch button', { c: C.mute })],
   ],
 
   pressing: () => [
     ['Press the seam flat, just as you sewed it. This sets the stitches.',
-      L('M10 76 H130', C.a) + L('M10 84 H130', C.b) + S('M112 70 V90') + iron(70, 64) + A(92, 32, 92, 40)],
+      L('M10 76 H130', C.a) + L('M10 84 H130', C.b) + SW('M112 70 V90') + iron(70, 64) + A(92, 32, 92, 40)],
     ['Pressed open: one allowance each way. Press from the wrong side.',
       L('M10 80 H79 V68 H60', C.a) + L('M150 80 H81 V68 H100', C.b) + iron(58, 56) + A(80, 22, 80, 30)],
     ['Pressed to one side: both allowances together.',
@@ -79,23 +79,23 @@ const FIGS = {
 
   'flat-fell': () => [
     ['Sew ½″, right sides together. Trim the under allowance to ⅛″.',
-      L('M10 44 H130', C.a) + L('M10 52 H114', C.b) + `<path d="M114 52 H130" stroke="${C.mute}" stroke-width="1.4" stroke-dasharray="2 2"/>` + S('M106 36 V60') + T(124, 70, 'trim', { s: 9 })],
+      L('M10 44 H130', C.a) + L('M10 52 H114', C.b) + `<path d="M114 52 H130" stroke="${C.mute}" stroke-width="1.4" stroke-dasharray="2 2"/>` + SW('M106 36 V60') + T(124, 70, 'trim', { s: 9 })],
     ['Open it out. Lay both allowances to one side, the long one on top.',
-      L('M10 82 H79 V66 H54', C.a) + L('M150 82 H82 V73 H70', C.b) + S('M80.5 60 V88')],
+      L('M10 82 H79 V66 H54', C.a) + L('M150 82 H82 V73 H70', C.b) + SW('M80.5 60 V88')],
     ['Fold the long allowance’s edge under, around the short one. Press.',
-      L('M10 82 H79 V64 H56 Q50 64 50 68.5 Q50 73 56 73 H66', C.a) + L('M150 82 H82 V73 H71', C.b) + S('M80.5 58 V88')],
+      L('M10 82 H79 V64 H56 Q50 64 50 68.5 Q50 73 56 73 H66', C.a) + L('M150 82 H82 V73 H71', C.b) + SW('M80.5 58 V88')],
     ['Topstitch close to the fold. No raw edges left, inside or out.',
-      L('M10 82 H79 V64 H56 Q50 64 50 68.5 Q50 73 56 73 H66', C.a) + L('M150 82 H82 V73 H71', C.b) + S('M80.5 58 V88') + S('M55 56 V90')],
+      L('M10 82 H79 V64 H56 Q50 64 50 68.5 Q50 73 56 73 H66', C.a) + L('M150 82 H82 V73 H71', C.b) + SW('M80.5 58 V88') + SW('M55 56 V90')],
   ],
 
   topstitch: () => [
     ['Edgestitch: ⅛″ from a fold. Let the inner edge of the foot ride the fold.',
-      R(20, 15, 120, 80, C.a) + `<line x1="140" y1="15" x2="140" y2="95" stroke="${C.ink}" stroke-width="2.5"/>` + S('M134 15 V95') +
+      R(20, 15, 120, 80, C.a) + `<line x1="140" y1="15" x2="140" y2="95" stroke="${C.ink}" stroke-width="2.5"/>` + SW('M134 15 V95') +
       `<rect x="118" y="38" width="30" height="28" rx="4" fill="rgba(207,214,224,.75)" stroke="${C.ink}"/><circle cx="134" cy="52" r="2" fill="${C.ink}"/>` + T(134, 108, '⅛″', { s: 9, b: 1 })],
     ['Topstitch: two rows beside a seam, on the side the allowances are pressed to. Stitch length 3.5.',
-      R(15, 15, 65, 80, C.a) + R(80, 15, 65, 80, C.a) + `<line x1="80" y1="15" x2="80" y2="95" stroke="${C.ink}" stroke-width="2"/>` + S('M84 15 V95') + S('M91 15 V95') + T(112, 106, 'allowances pressed this way →', { s: 8, c: C.mute })],
+      R(15, 15, 65, 80, C.a) + R(80, 15, 65, 80, C.a) + `<line x1="80" y1="15" x2="80" y2="95" stroke="${C.ink}" stroke-width="2"/>` + SW('M84 15 V95') + SW('M91 15 V95') + T(112, 106, 'allowances pressed this way →', { s: 8, c: C.mute })],
     ['Where it shows, don’t backstitch. Pull the top thread to the back, knot, trim.',
-      R(15, 30, 80, 50, C.a) + S('M20 55 H78') + `<path d="M80 55 Q100 40 118 52 M80 56 Q100 70 118 58" fill="none" stroke="${C.st}" stroke-width="1.4"/><circle cx="121" cy="55" r="4" fill="${C.st}"/>` + T(156, 76, 'knot on the back', { s: 8, a: 'end' })],
+      R(15, 30, 80, 50, C.a) + SW('M20 55 H78') + `<path d="M80 55 Q100 40 118 52 M80 56 Q100 70 118 58" fill="none" stroke="${C.st}" stroke-width="1.4"/><circle cx="121" cy="55" r="4" fill="${C.st}"/>` + T(156, 76, 'knot on the back', { s: 8, a: 'end' })],
   ],
 
   'thick-layers': () => [
@@ -115,27 +115,27 @@ const FIGS = {
     ['Fold in half again. Four layers, 1¼″ wide.',
       L('M110 63 H54 Q48 63 48 59.5 Q48 56 54 56 H110 Q121 56 121 66 Q121 76 110 76 H54 Q48 76 48 72.5 Q48 69 54 69 H110', C.a, 4)],
     ['Edgestitch both long sides at ⅛″, stitch length 3.5.',
-      R(15, 44, 130, 22, C.a) + S('M15 48 H145') + S('M15 62 H145') + T(80, 86, '1¼″', { s: 9, b: 1 })],
+      R(15, 44, 130, 22, C.a) + SW('M15 48 H145') + SW('M15 62 H145') + T(80, 86, '1¼″', { s: 9, b: 1 })],
   ],
 
   'box-corners': () => [
     ['Sew the sides and bottom. Leave the square cut-outs open.',
-      P('M30 12 H130 V72 H114 V92 H46 V72 H30 Z', C.aw) + S('M35 12 V72') + S('M125 12 V72') + S('M46 87 H114') + T(80, 50, 'wrong side out', { c: C.mute })],
+      P('M30 12 H130 V72 H114 V92 H46 V72 H30 Z', C.aw) + SW('M35 12 V72') + SW('M125 12 V72') + SW('M46 87 H114') + T(80, 50, 'wrong side out', { c: C.mute })],
     ['Pull a cut-out open and flatten it so the side seam sits right on the bottom seam.',
       P('M80 18 L28 72 H132 Z', C.aw) + `<line x1="80" y1="18" x2="80" y2="72" stroke="${C.ink}" stroke-width="2"/>` + A(112, 36, 84, 44) + T(126, 32, 'seams lined up', { s: 8 })],
     ['Sew straight across, ½″ from the raw edge.',
-      P('M80 18 L28 72 H132 Z', C.aw) + `<line x1="80" y1="18" x2="80" y2="72" stroke="${C.ink}" stroke-width="2"/>` + S('M36 66 H124')],
+      P('M80 18 L28 72 H132 Z', C.aw) + `<line x1="80" y1="18" x2="80" y2="72" stroke="${C.ink}" stroke-width="2"/>` + SW('M36 66 H124')],
     ['Turned right side out: a flat, square bottom.',
       P('M28 34 H100 V96 H28 Z', C.a) + P('M100 34 L130 22 V84 L100 96 Z', '#36527c') + P('M28 34 L58 22 H130 L100 34 Z', '#e9edf3')],
   ],
 
   'bag-out': () => [
     ['Outer bag, right side out, goes inside the lining, wrong side out. Sew around the top.',
-      R(22, 22, 116, 80, C.aw) + R(34, 22, 92, 58, C.a) + S('M22 27 H138') + T(80, 55, 'outer', { c: '#fff' }) + T(80, 94, 'lining', { c: C.mute })],
+      R(22, 22, 116, 80, C.aw) + R(34, 22, 92, 58, C.a) + SW('M22 27 H138') + T(80, 55, 'outer', { c: '#fff' }) + T(80, 94, 'lining', { c: C.mute })],
     ['Pull the whole bag out through the gap you left in the lining.',
-      `<rect x="22" y="12" width="116" height="74" fill="${C.aw}"/>` + P('M62 86 H22 V12 H138 V86 H98') + S('M27 81 H62') + S('M98 81 H133') + `<path d="M80 50 Q80 90 80 104" fill="none" stroke="${C.ink}" stroke-width="1.2"/>` + A(80, 94, 80, 106) + T(108, 102, '6″ gap', { s: 9, b: 1, a: 'start' })],
+      `<rect x="22" y="12" width="116" height="74" fill="${C.aw}"/>` + P('M62 86 H22 V12 H138 V86 H98') + SW('M27 81 H62') + SW('M98 81 H133') + `<path d="M80 50 Q80 90 80 104" fill="none" stroke="${C.ink}" stroke-width="1.2"/>` + A(80, 94, 80, 106) + T(108, 102, '6″ gap', { s: 9, b: 1, a: 'start' })],
     ['Line up the gap’s pressed-under edges and edgestitch it closed.',
-      R(20, 40, 120, 40, C.aw) + `<line x1="52" y1="60" x2="108" y2="60" stroke="${C.ink}" stroke-width="2.2"/>` + S('M48 57 H112')],
+      R(20, 40, 120, 40, C.aw) + `<line x1="52" y1="60" x2="108" y2="60" stroke="${C.ink}" stroke-width="2.2"/>` + SW('M48 57 H112')],
     ['Curves: clip inward curves, notch outward ones, so they lie flat once turned.',
       (() => {
         const p0 = [12, 92], p1 = [80, -8], p2 = [148, 92];
@@ -145,7 +145,7 @@ const FIGS = {
           const nx = -(y2 - y), ny = x2 - x, n = Math.hypot(nx, ny);
           cuts += `<line x1="${r1(x)}" y1="${r1(y)}" x2="${r1(x + 7 * nx / n)}" y2="${r1(y + 7 * ny / n)}" stroke="${C.ink}" stroke-width="1.2"/>`;
         }
-        return P('M12 92 Q80 -8 148 92 V104 H12 Z', C.aw) + S('M20 100 Q80 8 140 100') + cuts;
+        return P('M12 92 Q80 -8 148 92 V104 H12 Z', C.aw) + SW('M20 100 Q80 8 140 100') + cuts;
       })()],
   ],
 
@@ -182,7 +182,7 @@ const FIGS = {
       `<ellipse cx="80" cy="34" rx="56" ry="18" fill="url(#rs-plaid)" stroke="${C.ink}"/><ellipse cx="80" cy="80" rx="40" ry="14" fill="url(#rs-rib)" stroke="${C.ink}"/>` +
       [[24, 34], [136, 34], [80, 16], [80, 52], [40, 80], [120, 80], [80, 66], [80, 94]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="${C.gold}" stroke="${C.ink}"/>`).join('')],
     ['Match the marks. Stretch the band, not the flannel, and sew band side up.',
-      `<rect x="20" y="14" width="120" height="44" fill="url(#rs-plaid)" stroke="${C.ink}"/><rect x="20" y="58" width="120" height="30" fill="url(#rs-rib)" stroke="${C.ink}"/>` + S('M20 61 H140') + A(70, 98, 24, 98) + A(90, 98, 136, 98) + T(80, 108, 'stretch', { s: 8 })],
+      `<rect x="20" y="14" width="120" height="44" fill="url(#rs-plaid)" stroke="${C.ink}"/><rect x="20" y="58" width="120" height="30" fill="url(#rs-rib)" stroke="${C.ink}"/>` + SW('M20 61 H140') + A(70, 98, 24, 98) + A(90, 98, 136, 98) + T(80, 108, 'stretch', { s: 8 })],
   ],
 
   'sep-zipper': () => [
@@ -193,7 +193,7 @@ const FIGS = {
       R(10, 10, 63, 92, C.a) + R(87, 10, 63, 92, C.a) + clip(69, 22) + clip(91, 22) + clip(69, 80) + clip(91, 80)],
     ['With the zipper foot, topstitch ¼″ from each fold.',
       R(66, 6, 28, 98, '#e3e6eb') + Array.from({ length: 16 }, (_, i) => `<rect x="${i % 2 ? 80 : 77}" y="${8 + i * 6}" width="3" height="4" fill="${C.ink}"/>`).join('') +
-      R(10, 10, 63, 92, C.a) + R(87, 10, 63, 92, C.a) + S('M67 10 V102') + S('M93 10 V102')],
+      R(10, 10, 63, 92, C.a) + R(87, 10, 63, 92, C.a) + SW('M67 10 V102') + SW('M93 10 V102')],
     ['Before the second side, close the zipper and line the plaid up across it.',
       `<rect x="10" y="10" width="64" height="92" fill="url(#rs-plaid)" stroke="${C.ink}"/><rect x="86" y="10" width="64" height="92" fill="url(#rs-plaid)" stroke="${C.ink}"/>` + R(74, 10, 12, 92, '#e3e6eb') + A(60, 106, 100, 106)],
   ],
@@ -210,7 +210,7 @@ const FIGS = {
 
   'quarter-inch': () => [
     ['Run the fabric edge along the edge of a ¼″ foot.',
-      `<rect width="160" height="110" fill="#e4e8ee"/>` + R(4, 10, 100, 96, C.aw) + `<rect x="74" y="30" width="30" height="40" rx="5" fill="rgba(207,214,224,.85)" stroke="${C.ink}"/><circle cx="88" cy="50" r="2.2" fill="${C.ink}"/>` + S('M88 54 V106') + A(120, 50, 106, 50) + T(134, 53, 'edge', { s: 9 })],
+      `<rect width="160" height="110" fill="#e4e8ee"/>` + R(4, 10, 100, 96, C.aw) + `<rect x="74" y="30" width="30" height="40" rx="5" fill="rgba(207,214,224,.85)" stroke="${C.ink}"/><circle cx="88" cy="50" r="2.2" fill="${C.ink}"/>` + SW('M88 54 V106') + A(120, 50, 106, 50) + T(134, 53, 'edge', { s: 9 })],
     ['Test: sew three 2½″ strips together. The middle strip should measure exactly 2″.',
       R(20, 20, 40, 70, C.aw) + R(60, 20, 40, 70, C.bw) + R(100, 20, 40, 70, C.aw) + A(64, 100, 96, 100) + A(96, 100, 64, 100) + T(80, 108, '2″', { s: 9, b: 1 })],
     ['If it’s off, put a strip of tape on the plate where the edge should run.',
@@ -221,7 +221,7 @@ const FIGS = {
     ['Two squares right sides together. Draw a line corner to corner.',
       R(46, 22, 66, 66, C.a) + R(44, 20, 66, 66, C.bw) + `<line x1="44" y1="20" x2="110" y2="86" stroke="${C.ink}" stroke-width="1.2"/>`],
     ['Sew ¼″ on each side of the line.',
-      R(44, 20, 66, 66, C.bw) + `<line x1="44" y1="20" x2="110" y2="86" stroke="${C.ink}" stroke-width="1.2"/>` + S('M50 20 L110 80') + S('M44 26 L104 86')],
+      R(44, 20, 66, 66, C.bw) + `<line x1="44" y1="20" x2="110" y2="86" stroke="${C.ink}" stroke-width="1.2"/>` + SW('M50 20 L110 80') + SW('M44 26 L104 86')],
     ['Cut on the line.',
       P('M36 6 L102 6 L102 72 Z', C.bw) + P('M58 40 L58 106 L124 106 Z', C.bw)],
     ['Press open. Two identical squares; trim to size.',
@@ -249,7 +249,7 @@ const FIGS = {
 
   ditch: () => [
     ['The ditch is the low side of a seam. Stitch right in it and the stitches disappear.',
-      L('M10 46 H79', C.a) + L('M81 52 H150', C.b) + L('M79 46 V52 H62', C.a, 3) + L('M81 52 H66', C.b, 3) + R(10, 58, 140, 16, C.bat) + L('M10 80 H150', C.aw) + S('M83 40 V86') + A(108, 30, 86, 44) + T(124, 28, 'ditch', { s: 9, b: 1 })],
+      L('M10 46 H79', C.a) + L('M81 52 H150', C.b) + L('M79 46 V52 H62', C.a, 3) + L('M81 52 H66', C.b, 3) + R(10, 58, 140, 16, C.bat) + L('M10 80 H150', C.aw) + SW('M83 40 V86') + A(108, 30, 86, 44) + T(124, 28, 'ditch', { s: 9, b: 1 })],
     ['Quilt from the center outward: middle seams first, then toward the edges.',
       R(15, 10, 130, 90, C.bw) + `<path d="M15 55 H145 M58 10 V100 M102 10 V100 M15 32 H145 M15 78 H145" stroke="${C.a}" stroke-width="4"/>` + A(80, 55, 140, 55, C.st) + A(80, 55, 20, 55, C.st)],
     ['Roll the sides of the quilt so the bulk fits through the machine.',
@@ -258,15 +258,15 @@ const FIGS = {
 
   binding: () => [
     ['Join strips at a right angle and sew corner to corner. Trim to ¼″, press open.',
-      R(10, 58, 92, 24, C.a) + R(78, 10, 24, 72, C.aw) + S('M78 58 L102 82')],
+      R(10, 58, 92, 24, C.a) + R(78, 10, 24, 72, C.aw) + SW('M78 58 L102 82')],
     ['Press the long strip in half lengthwise, wrong sides together.',
       R(10, 40, 140, 30, C.a) + F('M10 55 H150') + A(80, 30, 80, 46) + A(80, 80, 80, 64)],
     ['Raw edges along the quilt edge, on the front. Sew ⅜″; stop ⅜″ before the corner.',
-      R(10, 30, 122, 76, C.bw) + R(10, 30, 106, 12, C.a) + S('M10 39 H114') + `<circle cx="114" cy="39" r="2.5" fill="${C.st}"/>` + T(126, 22, 'stop', { s: 9 })],
+      R(10, 30, 122, 76, C.bw) + R(10, 30, 106, 12, C.a) + SW('M10 39 H114') + `<circle cx="114" cy="39" r="2.5" fill="${C.st}"/>` + T(126, 22, 'stop', { s: 9 })],
     ['Fold the strip up at 45°, then back down along the next edge. Keep sewing.',
-      R(10, 30, 122, 76, C.bw) + R(10, 30, 122, 12, C.a) + R(120, 30, 12, 76, C.a) + F('M120 30 H132') + P('M120 30 L132 30 L132 42 Z', '#36527c') + S('M126 30 V104')],
+      R(10, 30, 122, 76, C.bw) + R(10, 30, 122, 12, C.a) + R(120, 30, 12, 76, C.a) + F('M120 30 H132') + P('M120 30 L132 30 L132 42 Z', '#36527c') + SW('M126 30 V104')],
     ['Wrap it to the back and stitch in the ditch from the front.',
-      L('M10 44 H120', C.bw) + R(10, 48, 110, 14, C.bat) + L('M10 66 H120', C.aw) + `<path d="M64 38 H122 Q132 38 132 55 Q132 72 122 72 H64" fill="none" stroke="${C.a}" stroke-width="5"/>` + S('M66 30 V80') + T(30, 30, 'front', { s: 8 }) + T(30, 86, 'back', { s: 8 })],
+      L('M10 44 H120', C.bw) + R(10, 48, 110, 14, C.bat) + L('M10 66 H120', C.aw) + `<path d="M64 38 H122 Q132 38 132 55 Q132 72 122 72 H64" fill="none" stroke="${C.a}" stroke-width="5"/>` + SW('M66 30 V80') + T(30, 30, 'front', { s: 8 }) + T(30, 86, 'back', { s: 8 })],
   ],
 
   /* ---------------- project figures ---------------- */
@@ -284,23 +284,23 @@ const FIGS = {
   },
   toteFront: () => [
     ['Two strips make the front, two make the back. Topstitch beside the center seam.',
-      P('M20 10 H140 V80 H128 V100 H32 V80 H20 Z', C.a) + `<line x1="80" y1="10" x2="80" y2="100" stroke="${C.ink}" stroke-width="1.6"/>` + S('M83 10 V100') + S('M89 10 V100') +
+      P('M20 10 H140 V80 H128 V100 H32 V80 H20 Z', C.a) + `<line x1="80" y1="10" x2="80" y2="100" stroke="${C.ink}" stroke-width="1.6"/>` + SW('M83 10 V100') + SW('M89 10 V100') +
       `<path d="M50 10 V100 M112 10 V100" stroke="${C.gold}" stroke-width="1" stroke-dasharray="3 2" opacity=".8"/>`],
   ],
   toteStraps: (st) => [
     [`Strap ends stick up 1½″ above the top edge, strap hanging down over the bag. Inner edges ${inch(st.gap / 2)} each side of the center seam.`,
       R(10, 30, 140, 76, C.a) + `<line x1="80" y1="30" x2="80" y2="106" stroke="${C.ink}" stroke-width="1.4"/>` +
       `<path d="M58 20 V88 Q58 100 70 100 H90 Q102 100 102 88 V20" fill="none" stroke="#2c3f60" stroke-width="12"/>` + `<path d="M58 20 V88 Q58 100 70 100 H90 Q102 100 102 88 V20" fill="none" stroke="${C.st}" stroke-width="1" stroke-dasharray="3 2"/>` +
-      S('M10 35 H150') + A(64, 14, 78, 14) + A(96, 14, 82, 14) + T(30, 26, '1½″ up', { s: 8 })],
+      SW('M10 35 H150') + A(64, 14, 78, 14) + A(96, 14, 82, 14) + T(30, 26, '1½″ up', { s: 8 })],
   ],
   hoodiePocket: () => [
     ['Pocket bottom sits on the line where the waistband will join. Hand openings stay free.',
       P('M48 8 L24 18 L8 60 L20 64 L30 44 V92 H130 V44 L140 64 L152 60 L136 18 L112 8 Q80 26 48 8 Z', 'url(#rs-plaid)') + R(30, 92, 100, 14, 'url(#rs-rib)') +
-      P('M50 92 V68 Q56 56 66 54 H94 Q104 56 110 68 V92 Z', C.a) + S('M52 92 V70 M108 92 V70 M66 57 H94') + `<line x1="80" y1="18" x2="80" y2="106" stroke="#e3e6eb" stroke-width="3"/>`],
+      P('M50 92 V68 Q56 56 66 54 H94 Q104 56 110 68 V92 Z', C.a) + SW('M52 92 V70 M108 92 V70 M66 57 H94') + `<line x1="80" y1="18" x2="80" y2="106" stroke="#e3e6eb" stroke-width="3"/>`],
   ],
   hoodieLining: () => [
     ['Flannel lining sits just behind the hood’s front edge, folded under and edgestitched.',
-      P('M30 100 Q20 40 70 14 Q120 8 136 50 L132 100 Z', '#8a97a9') + P('M44 100 Q38 48 76 26 Q114 22 124 56 L120 100 Z', 'url(#rs-plaid)') + S('M47 100 Q41 48 77 29 Q112 25 121 57 L117 100')],
+      P('M30 100 Q20 40 70 14 Q120 8 136 50 L132 100 Z', '#8a97a9') + P('M44 100 Q38 48 76 26 Q114 22 124 56 L120 100 Z', 'url(#rs-plaid)') + SW('M47 100 Q41 48 77 29 Q112 25 121 57 L117 100')],
   ],
   quiltPolo: () => [
     ['Four 6½″ polo squares, ¼″ seams, make one 12½″ block. Press seams in opposite directions so the center lines up.',

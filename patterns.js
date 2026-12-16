@@ -108,9 +108,9 @@ const PATTERNS = {
       <rect ${S.cut} x="${p}" y="${y2}" width="${hst}" height="${hst}"/>
       <line ${S.fold} x1="${p}" y1="${y2 + hst}" x2="${p + hst}" y2="${y2}"/>
       ${text(p + 0.25, y2 + 0.5, 'HALF-SQUARE TRIANGLES', 0.26, 'font-weight="700"')}
-      ${text(p + 0.25, y2 + 0.85, 'Cut 4⅞″ square, then cut', 0.2)}
-      ${text(p + 0.25, y2 + 1.15, 'on the diagonal: 2 triangles', 0.2)}
-      ${text(p + 0.25, y2 + 1.45, 'that each sew into a 4″ square.', 0.2)}`;
+      ${text(p + 0.25, y2 + 0.85, 'Cut 4⅞″ squares in pairs.', 0.2)}
+      ${text(p + 0.25, y2 + 1.15, 'Each pair sews into two', 0.2)}
+      ${text(p + 0.25, y2 + 1.45, '4″ triangle patches.', 0.2)}`;
     return { title: 'Patchwork templates', w: 7.4, h: y2 + hst + 0.05, body };
   },
 

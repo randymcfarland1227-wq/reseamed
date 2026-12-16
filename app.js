@@ -84,7 +84,8 @@ function sizeInputs(p, st) {
     <button class="reset" data-reset>Reset</button></div><p class="note">${esc(p.paramsNote)}</p>`;
 }
 function patternCards(p, st) {
-  return `<div class="pats">${p.patterns.map((x) => {
+  const path = pathOf(p);
+  return `<div class="pats">${p.patterns.filter((x) => !x.only || x.only === path).map((x) => {
     const pat = buildPattern(x.id, st), pages = tilePattern(pat).pages + 1;
     return `<div class="pat"><h3>${esc(x.name)}</h3><p>${esc(x.desc)} ${pages} page${pages > 1 ? 's' : ''}.</p>
       <a class="btn" href="#print-${p.id}-${x.id}">Open and print</a></div>`;
@@ -165,7 +166,7 @@ function stepHTML(p, s, idx, n, st, phase) {
   const hasFig = acts.some(([, f]) => f);
   const chips = techChips(s.tech);
   const extra = s.kind === 'print'
-    ? `${p.params ? `<h3 class="xh">Your sizes</h3>${sizeInputs(p, st)}` : ''}<h3 class="xh">Patterns to print</h3>${patternCards(p, st)}`
+    ? `${p.params && p.editable !== false ? `<h3 class="xh">Your sizes</h3>${sizeInputs(p, st)}` : ''}<h3 class="xh">Patterns to print</h3>${patternCards(p, st)}`
     : s.kind === 'machine' ? `<h3 class="xh">Settings for this project</h3>${settingsGrid(p)}` : '';
   return `<article class="step${s.kind ? ' k-' + s.kind : ''}">
     <div class="step-top"><span class="phase-tag">${esc(phase)}</span><span class="count">Step ${idx + 1} of ${n}</span></div>
@@ -193,6 +194,7 @@ function renderStep(p, num) {
   const st = params(p), steps = allSteps(p), n = steps.length;
   const idx = Math.max(0, Math.min(n - 1, num - 1)), s = steps[idx];
   store.set('at:' + doneKey(p), idx);
+  store.set('from', '#' + p.id + '/' + (idx + 1));
   const doneSet = new Set(store.get(doneKey(p), []));
   document.title = `Step ${idx + 1}: ${s.t} · ${p.name}`;
   const last = idx === n - 1, done = doneSet.has(idx);
@@ -299,7 +301,7 @@ function renderPrint(p, id) {
   document.title = meta.name + ' pattern · Reseamed';
   document.body.classList.add('sheets-mode');
   app.innerHTML = `
-    <a class="back" href="#${p.id}">← ${esc(p.name)}</a>
+    <a class="back" href="${esc(String(store.get('from', '')).startsWith('#' + p.id + '/') ? store.get('from') : '#' + p.id)}">← Back</a>
     <div class="print-bar"><h1>${esc(p.name)}: ${esc(meta.name)}</h1>
       <ol><li>Print with scale at <b>100%</b> or <b>Actual size</b> (not “Fit to page”).</li>
       <li>Measure the 2″ test square on page 1.</li>

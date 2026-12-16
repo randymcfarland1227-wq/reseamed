@@ -92,7 +92,6 @@ const PROJECTS = [
           why: 'The front and the back of the bag are each two strips sewn together. Putting the outseam in the same spot on all four gives you matching stripes on both sides.',
           need: ['Printed outer strip pattern', 'Chalk or pen', 'Fabric scissors'],
           do: [
-            'Check the printed pattern first: the test square on page 1 should measure exactly 2″. If it doesn’t, reprint at 100%.',
             ['Lay one opened leg right side up. Put the pattern on it with the grain arrow pointing down the length of the leg.', 'toteLayout'],
             'Slide the pattern sideways until the outseam sits where you want the stripe. Draw a line on the pattern over the outseam so you can repeat it.',
             'Cut two strips with the pattern printed side up, and two with it flipped printed side down. Flipping gives mirror pairs, so the stripes match left and right.',

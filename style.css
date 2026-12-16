@@ -169,7 +169,7 @@ ol.actions p{margin:4px 0 0;font-size:17px}
 .pop-card p{margin:0 0 10px}
 .pop-card a{font-weight:600;font-size:15px;position:relative;z-index:1}
 .pop-card .x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--muted);z-index:1}
-.fig.word{display:block;margin:0 0 10px;max-width:300px}
+.fig.gloss{display:block;margin:0 0 10px;max-width:300px}
 .words{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .word{padding:18px 20px}
 .word h3{margin:0 0 4px;font-size:18px}

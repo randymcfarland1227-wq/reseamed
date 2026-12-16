@@ -222,7 +222,7 @@ function renderWords() {
   const list = [...GLOSSARY].sort((a, b) => a.name.localeCompare(b.name));
   app.innerHTML = `<a class="back" href="#library">← All projects</a>
     <div class="hero"><h1>Sewing words</h1><p>Every term the steps use, in plain English. In a step, tap any underlined word to see it here.</p></div>
-    <div class="words">${list.map((g) => `<div class="word" id="w-${g.id}"><h3>${esc(g.name)}</h3><p>${esc(g.def)}</p>${g.fig ? figureHTML(g.fig, {}, 'word') : ''}</div>`).join('')}</div>`;
+    <div class="words">${list.map((g) => `<div class="word" id="w-${g.id}"><h3>${esc(g.name)}</h3><p>${esc(g.def)}</p>${g.fig ? figureHTML(g.fig, {}, 'gloss') : ''}</div>`).join('')}</div>`;
 }
 const pop = document.createElement('div');
 pop.className = 'pop'; pop.hidden = true;
@@ -230,7 +230,7 @@ document.body.appendChild(pop);
 function showTerm(id) {
   const g = termById(id); if (!g) return;
   pop.innerHTML = `<div class="pop-card" role="dialog" aria-label="${esc(g.name)}"><button class="x" aria-label="Close">×</button>
-    <h3>${esc(g.name)}</h3><p>${esc(g.def)}</p>${g.fig ? figureHTML(g.fig, {}, 'word') : ''}<a href="#words">All sewing words →</a></div>`;
+    <h3>${esc(g.name)}</h3><p>${esc(g.def)}</p>${g.fig ? figureHTML(g.fig, {}, 'gloss') : ''}<a href="#words">All sewing words →</a></div>`;
   pop.hidden = false;
 }
 document.addEventListener('click', (e) => {

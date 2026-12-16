@@ -109,6 +109,7 @@ const TERM_INDEX = (() => {
 function linkTerms(escaped, used) {
   return escaped.replace(TERM_INDEX.rx, (m) => {
     const id = TERM_INDEX.map.get(m.toLowerCase());
+    if (m === 'Gap') return m; // the store, not the turning gap
     if (!id || used.has(id)) return m;
     used.add(id);
     return `<button type="button" class="term" data-term="${id}">${m}</button>`;

@@ -15,8 +15,8 @@ const HOUSE_RULES = [
 
 /* The same printing walkthrough for every print step, so the words match the print page. */
 const PRINT_HOW = (first, more = []) => [
-  `Under “Patterns to print” on this page, press Open and print on the ${first}.`,
-  'On the page that opens, press the Print button. In your printer window, set Scale to 100% (some printers call it “Actual size”), not “Fit to page”.',
+  `Under “Patterns to print” on this page, click Open and print on the ${first}.`,
+  'On the page that opens, click the Print button. In your printer window, set Scale to 100% (some printers call it “Actual size”), not “Fit to page”.',
   'Page 1 has a test square. Measure it with a ruler: it must be exactly 2″. If it isn’t, the scale was off, so fix it and print again, or every piece comes out the wrong size.',
   'Every other page has a code in its corner (A1, A2, B1…) and a thin gray frame. Lay the pages out like the little map on page 1. On every page except the top row and the left column, trim the top and left edges right on the gray frame. Then butt the frames edge to edge and tape them.',
   'Cut the pattern out on its solid outer line. The dashed line inside it is where you’ll sew later.',
@@ -55,6 +55,7 @@ const PROJECTS = [
       ['Clips', 'Small clamps that hold layers together. Pins won’t go through the straps.'],
       ['Seam ripper', 'A small hooked tool for cutting stitches. You use it to take a back pocket off.'],
       ['Fabric scissors, iron, ruler, chalk', 'The basics.'],
+      ['Press cloth', 'A scrap of plain cotton (an old pillowcase works) to iron through at the end, so the denim doesn’t go shiny.'],
     ],
     cut: (st) => {
       const sw = (st.W + st.G + 1) / 2 + 0.5, sh = st.H + st.G / 2 + 1, pw = st.W + st.G + 1;
@@ -73,7 +74,7 @@ const PROJECTS = [
           why: 'You need the two paper patterns in hand before you can cut anything. They’re already sized to match your Gap tote, so there’s nothing to measure.',
           need: ['Printer and letter paper', 'Tape', 'Ruler', 'Paper scissors'],
           do: [
-            ...PRINT_HOW('Outer strip', ['Press ← Back on the print page and print the Corner cut-out the same way. It fits on one page, so there’s nothing to tape.']),
+            ...PRINT_HOW('Outer strip', ['Click ← Back on the print page and print the Corner cut-out the same way. It’s one page after the cover, so there’s nothing to tape.']),
           ] },
         { t: 'Wash, dry and iron both pairs of pants.',
           why: 'Denim shrinks in its first few washes. If it shrinks after you sew, the bag twists and the lining bunches up. Ironing everything flat means you cut straight.',
@@ -499,7 +500,7 @@ const PROJECTS = [
           { t: 'Print the pocket and patch templates.', kind: 'print',
             why: 'You need the paper pocket pattern in hand before you cut. The patch templates are only for the optional patchwork back.',
             need: ['Printer and letter paper', 'Tape', 'Ruler', 'Paper scissors'],
-            do: PRINT_HOW('Kangaroo pocket', ['Doing the patchwork back? Press ← Back on the print page and print the Patchwork templates the same way. They fit on one page. Cut out the square and the bigger triangle square.']) },
+            do: PRINT_HOW('Kangaroo pocket', ['Doing the patchwork back? Click ← Back on the print page and print the Patchwork templates the same way. They’re one page after the cover. Cut out the square and the bigger triangle square.']) },
           { t: 'Prewash the flannel.',
             why: 'Flannel shrinks in the first wash. If it shrinks after it’s sewn to the hoodie, the lining pulls and the pocket puckers. Start it now and carry on while it runs.',
             need: ['Your flannel or flannel shirts'],
@@ -672,7 +673,7 @@ const PROJECTS = [
           need: ['Printer and letter paper', 'Tape', 'Ruler', 'Paper scissors'],
           do: [
             'Count your shirts. Type how many t-shirts and how many polo logos you have into the two boxes under “Your sizes”. They set the quilt’s layout and how much fabric every later step asks for. Fill them in even if you skip printing.',
-            ...PRINT_HOW('Tee square 12½″', ['Have polos? Press ← Back on the print page and print the Polo square 6½″ the same way.']),
+            ...PRINT_HOW('Tee square 12½″', ['Have polos? Click ← Back on the print page and print the Polo square 6½″ the same way.']),
           ] },
         { t: 'Wash the shirts and your fabric.',
           why: 'Clean shirts take interfacing better, and prewashing stops your fabric shrinking unevenly later. Fabric softener leaves a coating that stops interfacing from sticking.',

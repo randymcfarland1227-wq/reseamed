@@ -92,8 +92,8 @@ ul.need li{background:var(--paper);border-radius:12px;padding:12px 16px}
 ul.need li b{display:block}
 ul.need li span{color:var(--muted);font-size:15px}
 .settings{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
-.set{display:grid;grid-template-columns:130px 1fr;gap:2px 16px;background:var(--paper);border-radius:12px;padding:12px 16px}
-.set small{grid-row:span 2;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;padding-top:3px}
+.set{display:grid;grid-template-columns:1fr;gap:2px;background:var(--paper);border-radius:12px;padding:12px 16px}
+.set small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;padding-top:3px}
 .set span{color:var(--muted);font-size:15px}
 .table-wrap{overflow-x:auto;border-radius:12px}
 table.cut{width:100%;border-collapse:collapse;background:var(--paper);font-size:15px;min-width:520px}
@@ -139,6 +139,7 @@ section.block > .btn.ghost{margin-top:16px}
 .phase-tag{color:var(--gold)}
 .count{color:var(--muted)}
 .step h1{font-size:32px;margin:8px 0 16px}
+.step .set{background:var(--canvas)}
 .step h3.xh{font-size:18px;color:var(--denim);margin:22px 0 10px}
 .step .pats{margin-bottom:4px}
 .whybox,.tipbox,.needbox{border-radius:12px;padding:14px 18px;margin:0 0 14px}

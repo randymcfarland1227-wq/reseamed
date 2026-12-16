@@ -117,9 +117,10 @@ const PROJECTS = [
           need: ['Denim needle 100/16', 'Polyester thread', 'Two scraps of leftover denim'], tech: ['machine-setup'],
           do: [
             'Put in the denim needle: loosen the needle screw, pull the old needle down and out, push the new one up as far as it goes with its flat side facing the back, and tighten.',
-            'Wind a bobbin with your thread and put it in. Thread the top with the presser foot up, so the thread seats properly.',
+            ['Wind a bobbin with your thread and drop it in so it unwinds the way your manual shows.', 'machine-setup:2'],
+            ['Thread the top with the presser foot up, following the numbers on your machine, so the thread seats in the tension discs.', 'machine-setup:1'],
             'Set the stitch length to 2.5. You’ll switch to 3.5 only when a step says to topstitch.',
-            'Sew a test seam on two denim scraps, ½″ from the edge. The stitches should look the same on both sides. Loops on one side mean rethread the top, with the foot up.',
+            ['Sew a test seam on two denim scraps, ½″ from the edge. The stitches should look the same on both sides. Loops on one side mean rethread the top, with the foot up.', 'machine-setup:3'],
           ] },
       ]],
       ['Sew', [
@@ -369,9 +370,10 @@ const PROJECTS = [
             need: ['Universal 90/14 needle', 'Polyester thread', 'Two flannel or sheet scraps'], tech: ['machine-setup'],
             do: [
               'Put in the 90/14 needle: loosen the needle screw, pull the old needle down and out, push the new one up as far as it goes with its flat side facing the back, and tighten.',
-              'Wind a bobbin with your thread and put it in. Thread the top with the presser foot up, so the thread seats properly.',
+              ['Wind a bobbin with your thread and drop it in so it unwinds the way your manual shows.', 'machine-setup:2'],
+            ['Thread the top with the presser foot up, following the numbers on your machine, so the thread seats in the tension discs.', 'machine-setup:1'],
               'Set the stitch length to 2.5. Later steps tell you when to switch to a zigzag or a longer stitch.',
-              'Sew a test seam on two scraps, ½″ from the edge. The stitches should look the same on both sides. Loops on one side mean rethread the top, with the foot up.',
+              ['Sew a test seam on two scraps, ½″ from the edge. The stitches should look the same on both sides. Loops on one side mean rethread the top, with the foot up.', 'machine-setup:3'],
             ] },
         ]],
         ['Test and cut', [
@@ -532,9 +534,10 @@ const PROJECTS = [
             need: ['Ballpoint 80/12 needle', 'Polyester thread', 'Two flannel scraps'], tech: ['machine-setup'],
             do: [
               'Put in the ballpoint needle: loosen the needle screw, pull the old needle down and out, push the new one up as far as it goes with its flat side facing the back, and tighten.',
-              'Wind a bobbin with your thread and put it in. Thread the top with the presser foot up, so the thread seats properly.',
+              ['Wind a bobbin with your thread and drop it in so it unwinds the way your manual shows.', 'machine-setup:2'],
+            ['Thread the top with the presser foot up, following the numbers on your machine, so the thread seats in the tension discs.', 'machine-setup:1'],
               'Set the stitch length to 2.5.',
-              'Sew a test seam on two flannel scraps, ½″ from the edge. The stitches should look the same on both sides. Loops on one side mean rethread the top, with the foot up.',
+              ['Sew a test seam on two flannel scraps, ½″ from the edge. The stitches should look the same on both sides. Loops on one side mean rethread the top, with the foot up.', 'machine-setup:3'],
             ] },
         ]],
         ['Hood lining', [
@@ -721,7 +724,8 @@ const PROJECTS = [
           need: ['Universal 80/12 needle', 'Thread', 'Two scraps of your fabric'], tech: ['machine-setup', 'quarter-inch'],
           do: [
             'Put in the 80/12 needle: loosen the needle screw, pull the old needle down and out, push the new one up as far as it goes with its flat side facing the back, and tighten.',
-            'Wind a bobbin with your thread and put it in. Thread the top with the presser foot up, so the thread seats properly.',
+            ['Wind a bobbin with your thread and drop it in so it unwinds the way your manual shows.', 'machine-setup:2'],
+            ['Thread the top with the presser foot up, following the numbers on your machine, so the thread seats in the tension discs.', 'machine-setup:1'],
             'Set the stitch length to 2.2.',
             ['Sew two scraps together ¼″ from the edge, using the ¼″ line on the metal plate or the edge of a ¼″ foot. Measure it: it should be exactly ¼″.', 'quarter-inch:1'],
           ] },

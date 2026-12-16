@@ -40,7 +40,7 @@ const PROJECTS = [
     need: [
       ['2 pairs of adult pants', 'Denim, canvas or twill, with straight or relaxed legs. One pair of wide-leg pants also works.'],
       ['Lining fabric, 1 yard', 'Any sturdy cotton, or a lighter pair of pants. This makes the inside of the bag.'],
-      ['Denim needle 100/16', 'Swap it into the machine before you start.'],
+      ['Denim needle 100/16', 'You put it in at the set-up step, right before you sew.'],
       ['Polyester all-purpose thread', 'Matching, or jean gold if you want the stitching to show like on jeans.'],
       ['Clips', 'Small clamps that hold layers together. Pins won’t go through the straps.'],
       ['Seam ripper', 'A small hooked tool for cutting stitches. You use it to take a back pocket off.'],
@@ -58,7 +58,16 @@ const PROJECTS = [
       ];
     },
     phases: [
-      ['Prep', [
+      ['Prep and cut', [
+        { t: 'Print and tape the patterns.', kind: 'print',
+          why: 'You need the paper patterns in hand before you can cut anything. The sizes below set how big they print, so check them first.',
+          need: ['Printer and letter paper', 'Tape', 'Ruler', 'Paper scissors'],
+          do: [
+            'Check the four sizes below. They start at your Gap tote’s size, so leave them unless your own bag measures differently.',
+            'Open each pattern below and print it at 100% (“Actual size”), not “Fit to page”.',
+            'Measure the test square on page 1 with a ruler. It must be exactly 2″. If it isn’t, reprint, or every piece comes out the wrong size.',
+            'Tape the pages together using the map on page 1, then cut the pattern out on its outer line.',
+          ] },
         { t: 'Wash, dry and iron both pairs of pants.',
           why: 'Denim shrinks in its first few washes. If it shrinks after you sew, the bag twists and the lining bunches up. Ironing everything flat means you cut straight.',
           need: ['Both pairs of pants', 'Lining fabric', 'Iron'], tech: ['pressing'],
@@ -79,7 +88,7 @@ const PROJECTS = [
             'With the seam ripper, take one back pocket off whole. Cut the threads, not the fabric. It becomes the pocket inside the bag.',
           ],
           tip: 'Cut the hems off. They’re four layers thick and cause lumps and broken needles.' },
-        { t: 'Cut the four outer strips.',
+        { t: 'Cut the four outer strips.', cutList: true,
           why: 'The front and the back of the bag are each two strips sewn together. Putting the outseam in the same spot on all four gives you matching stripes on both sides.',
           need: ['Printed outer strip pattern', 'Chalk or pen', 'Fabric scissors'],
           do: [
@@ -92,7 +101,7 @@ const PROJECTS = [
             'Wide-leg pants instead: cut 2 whole panels at the size in the cut list, with the leg running sideways across the bag.',
           ],
           tip: 'Cut one strip, then use it as the guide for the other three so they come out identical.' },
-        { t: 'Cut the lining, straps and inner pocket.',
+        { t: 'Cut the lining, straps and inner pocket.', cutList: true,
           why: 'The lining covers every seam inside, so the inside looks as good as the outside. Straps cut down the length of the leg won’t stretch when the bag is full.',
           need: ['Lining fabric', 'Corner pattern', 'Leftover leg fabric'],
           do: [
@@ -103,10 +112,21 @@ const PROJECTS = [
             'Trim the loose threads off the back pocket and iron it flat, with its edges folded under the way they were.',
           ] },
       ]],
+      ['Set up', [
+        { t: 'Set up the machine for denim.', kind: 'machine',
+          why: 'Everything up to now was scissors and the iron. From here on every step uses the machine, so set it up now, test it on a scrap, and you won’t be fixing skipped stitches on the real bag.',
+          need: ['Denim needle 100/16', 'Polyester thread', 'Two scraps of leftover denim'], tech: ['machine-setup'],
+          do: [
+            'Put in the denim needle: loosen the needle screw, pull the old needle down and out, push the new one up as far as it goes with its flat side facing the back, and tighten.',
+            'Wind a bobbin with your thread and put it in. Thread the top with the presser foot up, so the thread seats properly.',
+            'Set the stitch length to 2.5. You’ll switch to 3.5 only when a step says to topstitch.',
+            'Sew a test seam on two denim scraps, ½″ from the edge. The stitches should look the same on both sides. Loops on one side mean rethread the top, with the foot up.',
+          ] },
+      ]],
       ['Sew', [
         { t: 'Sew the strips into a front and a back.',
           why: 'Joining two strips gives you the full width of the bag. Two rows of stitching beside the seam hold it flat and copy the look of real jeans.',
-          need: ['Denim needle in the machine', 'Clips'], tech: ['straight-seam', 'pressing', 'topstitch'],
+          need: ['The four outer strips', 'Clips', 'Iron'], tech: ['straight-seam', 'pressing', 'topstitch'],
           do: [
             ['Lay two strips right sides together, along the edges marked CENTER SEAM. Clip them every few inches.', 'straight-seam:1'],
             ['Sew them together ½″ from the edge: keep the edge of the fabric on the ½″ line on the metal plate. Lock the stitches at both ends.', 'straight-seam:2'],
@@ -292,7 +312,23 @@ const PROJECTS = [
     },
     phases: {
       make: [
-        ['Pattern', [
+        ['Pattern and fabric', [
+          { t: 'Print the pocket pattern.', kind: 'print',
+            why: 'It’s the only printed piece in this project (the rest you trace from your own hoodie), and you need it in hand when you cut.',
+            need: ['Printer and letter paper', 'Tape', 'Ruler', 'Paper scissors'],
+            do: [
+              'Open the pocket pattern below and print it at 100% (“Actual size”), not “Fit to page”.',
+              'Measure the test square on page 1 with a ruler. It must be exactly 2″. If it isn’t, reprint.',
+              'Tape the pages together using the map on page 1 and cut it out on its outer line.',
+            ] },
+          { t: 'Prewash the flannel twice.',
+            why: 'Flannel can shrink a full size. Washing first means it shrinks now, not after you’ve sewn it. It takes a while, so start it now and do the next steps while it runs.',
+            need: ['All your flannel, shirts or blanket'],
+            do: [
+              'Wash and dry the flannel on hot. Then do it again.',
+              'A wool blanket is the exception: wash it cold so it stays soft.',
+              'While it washes, carry on with the next steps. You’ll iron it right before you cut.',
+            ] },
           { t: 'Trace your favorite hoodie.',
             why: 'Tracing a hoodie that already fits you is the easiest way to get a pattern in your size, with no measuring or math.',
             need: ['Your best-fitting hoodie', 'Large paper', 'Pencil and ruler'], tech: ['trace-garment'],
@@ -320,24 +356,36 @@ const PROJECTS = [
               'Measure the bottom edge of the hood the same way, and double it (there are two hood pieces).',
               'If the hood is longer, trim the difference off its back edge. If it’s shorter, add the difference there.',
             ] },
-          { t: 'Sew a test version from an old sheet.',
-            why: 'It’s cheap practice, and it shows you fit problems before you cut your good flannel. Recommended, not required.',
-            need: ['An old bedsheet'],
+          { t: 'Cut a test version from an old sheet.',
+            why: 'A test hoodie from a cheap sheet shows you fit problems before you cut your good flannel. Recommended, not required: skip this and the next sewing test if you’re short on time.',
+            need: ['An old bedsheet', 'Your paper pattern', 'Pins', 'Fabric scissors'],
             do: [
-              'Cut a front, a back and one sleeve from the sheet.',
-              'Sew them together with the longest stitch (4.0), so it’s easy to pull apart.',
+              'Iron the sheet flat and fold it in half.',
+              'Pin the paper front, back and sleeve to it and cut around them. One of each is enough for a fit test.',
+            ] },
+        ]],
+        ['Set up', [
+          { t: 'Set up the machine.', kind: 'machine',
+            why: 'Up to now it was paper, scissors and the iron. The next step is the first one that sews, so set the machine up now and test it on a scrap before it touches anything that matters.',
+            need: ['Universal 90/14 needle', 'Polyester thread', 'Two flannel or sheet scraps'], tech: ['machine-setup'],
+            do: [
+              'Put in the 90/14 needle: loosen the needle screw, pull the old needle down and out, push the new one up as far as it goes with its flat side facing the back, and tighten.',
+              'Wind a bobbin with your thread and put it in. Thread the top with the presser foot up, so the thread seats properly.',
+              'Set the stitch length to 2.5. Later steps tell you when to switch to a zigzag or a longer stitch.',
+              'Sew a test seam on two scraps, ½″ from the edge. The stitches should look the same on both sides. Loops on one side mean rethread the top, with the foot up.',
+            ] },
+        ]],
+        ['Test and cut', [
+          { t: 'Sew the test version and try it on.',
+            why: 'Trying it on tells you whether the pattern fits before your flannel is cut. Fixing paper is free; fixing cut flannel isn’t.',
+            need: ['The cut sheet pieces', 'Pins', 'Marker'],
+            do: [
+              'Set the stitch length to the longest (4.0), so the seams are easy to pull apart.',
+              'Sew the front to the back at the shoulders and sides, ½″ from the edge, then sew the sleeve in.',
               'Try it on. Pin anywhere that’s loose, mark anywhere that’s tight, and change the paper pattern to match.',
+              'Set the stitch length back to 2.5.',
             ],
             tip: 'One hour here can save your nicest flannel.' },
-        ]],
-        ['Fabric', [
-          { t: 'Prewash the flannel twice.',
-            why: 'Flannel can shrink a full size. Washing first means it shrinks now, not after you’ve sewn it.',
-            do: [
-              'Wash and dry the flannel on hot. Then do it again.',
-              'A wool blanket is the exception: wash it cold so it stays soft.',
-              'Iron everything flat before you lay the pattern on it.',
-            ] },
           { t: 'Using shirts? Sew them into big pieces first.',
             why: 'One shirt isn’t big enough for a hoodie piece. Joining shirt panels into rectangles gives you enough fabric, and you choose where the joins land. Using a blanket? Skip this step.',
             tech: ['straight-seam', 'plaid-match'],
@@ -347,24 +395,26 @@ const PROJECTS = [
               'Iron the seams open.',
               'Lay the pattern on top so the joins fall under the arm or at the side, not across the chest.',
             ] },
-          { t: 'Cut the pieces, matching the plaid.',
+          { t: 'Cut the pieces, matching the plaid.', cutList: true,
             why: 'Plaid that lines up across seams is the clearest sign of careful sewing. Cutting one layer at a time is how you control it.',
-            need: ['Paper pattern', 'Pins', 'Fabric scissors'], tech: ['plaid-match'],
+            need: ['Paper pattern', 'Printed pocket pattern', 'Iron', 'Pins', 'Fabric scissors'], tech: ['plaid-match'],
             do: [
+              'Iron the washed flannel flat.',
               'Pick the boldest horizontal stripe. Decide where it sits on the body, about 2″ above the bottom edge.',
               ['Cut one front from a single layer of fabric.', 'plaid-match:1'],
               ['Flip that piece over, lay it on the fabric so its stripes sit exactly on the stripes below, and cut the second front.', 'plaid-match:2'],
               'Cut the back with the bold stripe at the same height as on the fronts.',
               'Cut the sleeves so the stripe at the armpit matches the stripe at the armpit of the front.',
-              'Cut the two hood pieces as a mirror pair (flip the pattern for the second), the two lining pieces, and the pocket.',
+              'Cut the two hood pieces as a mirror pair (flip the pattern for the second), and the two lining pieces.',
+              'Cut the paper pocket pattern along its split line, so each front gets its own half. Cut each half twice: one outer, one lining.',
+              'Cut the rib knit cuffs and waistband at the sizes in the cut list, with the ribs running up and down.',
             ] },
       ]],
         ['Sew', [
           { t: 'Make the pocket and sew it on.',
             why: 'Lining the pocket with its own fabric hides the cut edges, so the hand openings look clean without any hemming.',
-            need: ['Pocket pieces', 'Kangaroo pocket pattern'], tech: ['bag-out', 'topstitch'],
+            need: ['Pocket pieces'], tech: ['bag-out', 'topstitch'],
             do: [
-              'Cut the pocket pattern along its split line, so each front gets its own half.',
               'Lay each pocket half and its lining right sides together. Sew all the way round ½″ from the edge, leaving 3″ open at the bottom.',
               ['Snip small cuts into the curves (not through the stitching), turn it right side out through the gap, and iron it.', 'bag-out:4'],
               ['Place each half on its front: bottom edge on the line where the waistband will join, center edge ¾″ from the center front edge.', 'hoodiePocket'],
@@ -436,18 +486,62 @@ const PROJECTS = [
         ]],
       ],
       upgrade: [
-        ['Hood lining', [
+        ['Prep and cut', [
+          { t: 'Print the pocket and patch templates.', kind: 'print',
+            why: 'You need the paper templates in hand before you cut. Skip the patch templates if you’re not doing the patchwork back.',
+            need: ['Printer and letter paper', 'Tape', 'Ruler', 'Paper scissors'],
+            do: [
+              'Open each pattern below and print it at 100% (“Actual size”), not “Fit to page”.',
+              'Measure the test square on page 1 with a ruler. It must be exactly 2″. If it isn’t, reprint.',
+              'Tape the pocket pages together using the map on page 1. Cut both patterns out on their outer lines.',
+            ] },
+          { t: 'Prewash the flannel.',
+            why: 'Flannel shrinks in the first wash. If it shrinks after it’s sewn to the hoodie, the lining pulls and the pocket puckers. Start it now and carry on while it runs.',
+            need: ['Your flannel or flannel shirts'],
+            do: [
+              'Wash and dry the flannel on hot. Wash the hoodie too if it’s new.',
+              'While it washes, do the next two steps: they only need the hoodie.',
+            ] },
+          { t: 'Take off the old pocket.',
+            why: 'The flannel pocket goes in the same place, and the old one shows you the right size.',
+            need: ['The hoodie', 'Seam ripper'],
+            do: [
+              'Cut the old pocket’s stitches with the seam ripper, a few at a time.',
+              'Pull out the leftover bits of thread.',
+              'Lay the old pocket on the printed kangaroo pattern. If you like the old size better, you’ll trace it instead in a later step.',
+            ] },
           { t: 'Trace the hood.',
             why: 'Tracing your own hood means the lining fits it exactly.',
-            need: ['Paper', 'Pencil'], tech: ['trace-garment', 'plaid-match'],
+            need: ['The hoodie', 'Paper', 'Pencil'], tech: ['trace-garment'],
             do: [
               'Lay the hood flat on its side. Trace around it.',
-              'Draw a second line ½″ outside it. That’s the seam allowance.',
-              'Cut two pieces from flannel: one with the paper face up, one with it flipped over.',
+              'Draw a second line ½″ outside it. That’s the seam allowance. Cut the paper out on that outer line.',
             ] },
+          { t: 'Cut the flannel pieces.', cutList: true,
+            why: 'Cutting everything in one go, before the machine comes out, means you only clear the table once. Cutting the hood pieces as a mirror pair gives you a left and a right.',
+            need: ['Washed flannel', 'Iron', 'Hood paper', 'Pocket pattern', 'Pins', 'Fabric scissors'], tech: ['plaid-match'],
+            do: [
+              'Iron the washed flannel flat.',
+              'Hood lining: pin the hood paper to the flannel and cut one piece. Flip the paper over and cut the second.',
+              'Pocket: cut two from the kangaroo pattern (or trace the old pocket + ½″ all round): one outer, one lining.',
+              'Patchwork (optional): cut squares, or triangle squares, from flannel scraps using the patch templates.',
+            ] },
+        ]],
+        ['Set up', [
+          { t: 'Set up the machine for knit.', kind: 'machine',
+            why: 'Everything is cut, and the next step is the first one that sews. You’ll be sewing into the hoodie’s knit, so the needle matters: the wrong one leaves holes and skipped stitches.',
+            need: ['Ballpoint 80/12 needle', 'Polyester thread', 'Two flannel scraps'], tech: ['machine-setup'],
+            do: [
+              'Put in the ballpoint needle: loosen the needle screw, pull the old needle down and out, push the new one up as far as it goes with its flat side facing the back, and tighten.',
+              'Wind a bobbin with your thread and put it in. Thread the top with the presser foot up, so the thread seats properly.',
+              'Set the stitch length to 2.5.',
+              'Sew a test seam on two flannel scraps, ½″ from the edge. The stitches should look the same on both sides. Loops on one side mean rethread the top, with the foot up.',
+            ] },
+        ]],
+        ['Hood lining', [
           { t: 'Sew the lining pieces together.',
             why: 'Two flat pieces joined along a curve make the round shape of a hood.',
-            tech: ['straight-seam', 'pressing'],
+            need: ['The two hood lining pieces'], tech: ['straight-seam', 'pressing'],
             do: [
               'Lay the two pieces right sides together along the curved back edge.',
               'Sew ½″ from the edge.',
@@ -456,8 +550,9 @@ const PROJECTS = [
             ] },
           { t: 'Sew the lining into the hood.',
             why: 'Folding the edges under hides the cut edges. Stitching the bottom right on the neckline seam makes that stitching disappear.',
-            tech: ['topstitch'],
+            need: ['The hoodie', 'The sewn lining', 'Pins'], tech: ['topstitch'],
             do: [
+              'Set the stitch length to 3.0. This stitching shows.',
               'Slide the lining into the hood, wrong sides together, center seams lined up.',
               ['Fold its front edge under ½″ so the fold sits just behind the stitching of the drawstring tunnel. Pin.', 'hoodieLining'],
               'Fold the bottom edge under so it lands on the neckline seam. Pin.',
@@ -465,28 +560,22 @@ const PROJECTS = [
               'Stitch the bottom right on top of the neckline seam.',
             ] },
         ]],
-        ['Pocket swap', [
-          { t: 'Take off the old pocket.',
-            why: 'The flannel pocket goes in the same place, and the old one shows you the right size.',
-            need: ['Seam ripper'],
-            do: [
-              'Cut the old pocket’s stitches with the seam ripper, a few at a time.',
-              'Pull out the leftover bits of thread.',
-              'Lay the old pocket on the kangaroo pattern. If you like the old size better, trace it instead.',
-            ] },
+        ['Pocket', [
           { t: 'Make the flannel pocket.',
             why: 'Lining the pocket with its own fabric gives clean hand openings without hemming.',
-            tech: ['bag-out'],
+            need: ['The two pocket pieces'], tech: ['bag-out'],
             do: [
+              'Set the stitch length back to 2.5.',
               'Lay the outer and lining pieces right sides together.',
               'Sew all the way round ½″ from the edge, leaving 4″ open at the bottom.',
               ['Snip into the curves and trim the corners, not through the stitching.', 'bag-out:4'],
               'Turn it right side out through the gap. Iron it, tucking the gap’s edges in.',
             ] },
-          { t: 'Sew it on.',
+          { t: 'Sew the pocket on.',
             why: 'Covering the old needle holes hides them, and the extra stitches at the openings stop your hands from tearing it.',
-            tech: ['topstitch'],
+            need: ['The hoodie', 'The pocket', 'Pins'], tech: ['topstitch'],
             do: [
+              'Set the stitch length to 3.0.',
               ['Pin it over the old pocket’s spot so it covers the old needle holes.', 'hoodiePocket'],
               ['Edgestitch the top, sides and bottom, ⅛″ from the edge. That also closes the gap.', 'topstitch:1'],
               'Leave the curved hand openings free.',
@@ -496,21 +585,21 @@ const PROJECTS = [
         ['Patchwork back (optional)', [
           { t: 'Make the patchwork panel.',
             why: 'Ironing each row’s seams in the opposite direction from the row above makes the corners nest together and meet in a neat point.',
-            need: ['Printed patch templates', 'Flannel scraps'], tech: ['quarter-inch', 'hst', 'pressing'],
+            need: ['The cut patches'], tech: ['quarter-inch', 'hst', 'pressing'],
             do: [
-              'Cut squares, or triangle squares, using the templates.',
+              'Set the stitch length back to 2.5. Patchwork seams are ¼″ from the edge, not ½″.',
               ['For triangle squares: lay two squares right sides together, draw a line corner to corner, sew ¼″ on each side, cut on the line, and iron open.', 'hst'],
               'Lay them out the way you like and take a photo.',
               'Sew each row ¼″ from the edge. Iron row 1’s seams to the left, row 2’s to the right, and so on.',
               'Sew the rows together.',
             ] },
-          { t: 'Sew it onto the back.',
+          { t: 'Sew the panel onto the back.',
             why: 'The back is the part of a hoodie that stretches least, so woven flannel lies flat there instead of puckering.',
-            tech: ['topstitch'],
+            need: ['The hoodie', 'The panel', 'Pins'], tech: ['topstitch'],
             do: [
               'Iron the panel’s edges under ½″.',
               'Lay the hoodie flat and pin the panel to the back, centered, below the hood.',
-              'Edgestitch around it, ⅛″ from the edge, keeping the hoodie flat as you go.',
+              'Set the stitch length to 3.0 and edgestitch around it, ⅛″ from the edge, keeping the hoodie flat as you go.',
             ],
             tip: 'Keep it off the sleeves and sides. Flannel on a stretchy part puckers.' },
         ]],
@@ -570,7 +659,16 @@ const PROJECTS = [
       ];
     },
     phases: [
-      ['Prep', [
+      ['Prep and cut', [
+        { t: 'Print the square templates.', kind: 'print',
+          why: 'A paper square with a window lets you see exactly where each shirt print will sit before you cut. If you have a 12½″ square ruler, you can skip printing: the ruler does the same job.',
+          need: ['Printer and letter paper', 'Tape', 'Ruler', 'Paper scissors'],
+          do: [
+            'Check the two numbers below: how many tees and how many polo logos you have. They set the layout and how much fabric to buy.',
+            'Open each template below and print it at 100% (“Actual size”), not “Fit to page”.',
+            'Measure the test square on page 1 with a ruler. It must be exactly 2″. If it isn’t, reprint.',
+            'Tape the pages together using the map on page 1 and cut each template out on its outer line.',
+          ] },
         { t: 'Wash the shirts and your fabric.',
           why: 'Clean shirts take interfacing better, and prewashing stops your fabric shrinking unevenly later. Fabric softener leaves a coating that stops interfacing from sticking.',
           do: [
@@ -597,19 +695,48 @@ const PROJECTS = [
             'Let it cool flat. Turn it over and press once from the front, through the press cloth.',
           ],
           tip: 'Never iron straight onto a print. It melts. Iron from the back or through a cloth.' },
-        { t: 'Cut the squares.',
+        { t: 'Cut the squares.', cutList: true,
           why: 'Every square has to be exactly the same size or the rows won’t line up. The square ruler makes that automatic.',
           need: ['12½″ square ruler (or the printed template)', 'Rotary cutter', 'Cutting mat'], tech: ['quarter-inch'],
           do: [
             ['Lay a tee piece on the mat. Put the ruler on it with the print centered. Chest prints look best a little above center.', 'quiltTrim'],
             'Hold the ruler down firmly and cut along each side with the rotary cutter, rolling away from you.',
             'Polos: cut 6½″ squares the same way, logo centered.',
-            ['Sew four polo squares into one: sew two pairs ¼″ from the edge, iron each pair’s seam in opposite directions, then sew the pairs together, matching the middle.', 'quiltPolo'],
-            'Measure every square. It should be 12½″. Trim any that are bigger.',
+            'Measure every tee square. It should be 12½″. Trim any that are bigger.',
           ],
           tip: 'Ruler and rotary cutter beat scissors every time here.' },
+        { t: 'Cut your fabric into strips.', cutList: true,
+          why: 'The strips frame every shirt, then the border, then the binding. Cutting them all now means the table is clear when the machine comes out.',
+          need: ['Your fabric', 'Backing fabric', 'Rotary cutter', 'Long ruler', 'Cutting mat'],
+          do: [
+            'Iron your fabric flat and fold it in half, selvage edges together (the finished edges that don’t fray).',
+            'Cut 2½″ strips across the width for the short strips, long strips and binding, at the counts in the cut list.',
+            'Cut the short strips down to 12½″ long.',
+            'Cut 3½″ strips for the border. You’ll trim them to length once the middle is sewn.',
+            'Cut the backing to the size in the cut list. If it’s wider than your fabric, cut two pieces; you’ll sew them together later.',
+          ] },
+      ]],
+      ['Set up', [
+        { t: 'Set up the machine.', kind: 'machine',
+          why: 'Everything is cut and stacked. The next step is the first one that sews, so set the machine up now and test the ¼″ seam on scraps: every square lines up only if that seam is accurate.',
+          need: ['Universal 80/12 needle', 'Thread', 'Two scraps of your fabric'], tech: ['machine-setup', 'quarter-inch'],
+          do: [
+            'Put in the 80/12 needle: loosen the needle screw, pull the old needle down and out, push the new one up as far as it goes with its flat side facing the back, and tighten.',
+            'Wind a bobbin with your thread and put it in. Thread the top with the presser foot up, so the thread seats properly.',
+            'Set the stitch length to 2.2.',
+            ['Sew two scraps together ¼″ from the edge, using the ¼″ line on the metal plate or the edge of a ¼″ foot. Measure it: it should be exactly ¼″.', 'quarter-inch:1'],
+          ] },
       ]],
       ['Quilt top', [
+        { t: 'Join the polo squares into fours.',
+          why: 'Four small polo squares sewn together make one full-size square, so the polos sit in the grid with the tees.',
+          need: ['The 6½″ polo squares'], tech: ['quarter-inch', 'pressing'],
+          do: [
+            ['Sew the polo squares in pairs, ¼″ from the edge.', 'quiltPolo'],
+            'Iron each pair’s seam to one side, the two pairs in opposite directions, so the middle seams nest together.',
+            'Sew two pairs together, matching the middle point. Pin it first.',
+            'Measure it. It should be 12½″, the same as a tee square.',
+          ] },
         { t: 'Lay it out.',
           why: 'Planning first lets you spread out the dark and busy prints so no corner looks heavy. The photo becomes your map.',
           do: (st) => [
@@ -642,7 +769,7 @@ const PROJECTS = [
           need: ['Border strips', 'Tape measure'], tech: ['sashing'],
           do: [
             ['Measure the quilt from top to bottom through the middle, not along the edge.', 'sashing:3'],
-            'Cut two 3½″ side borders to that length. Pin at both ends and the middle, then pin in between, spreading any extra evenly. Sew.',
+            'Trim two 3½″ border strips to that length for the sides. Pin at both ends and the middle, then pin in between, spreading any extra evenly. Sew.',
             'Measure across the middle, side borders included. Cut the top and bottom borders to that length and sew them on the same way.',
             'Iron the seams toward the border.',
           ] },
@@ -661,6 +788,7 @@ const PROJECTS = [
           why: 'Stitching through all three layers holds the batting in place so it doesn’t bunch up in the wash. Stitching right in the seams hides the stitches.',
           need: ['Walking foot', 'Quilting needle 90/14'], tech: ['ditch'],
           do: [
+            'Swap in the 90/14 quilting needle. It pushes through all three layers without bending.',
             'Put on the walking foot. Set the stitch length to 3.0.',
             ['Start with the up-and-down strip seam nearest the middle. Sew right in the seam (“in the ditch”) from top to bottom.', 'ditch:1'],
             ['Sew the middle side-to-side seam next, then work outward in both directions.', 'ditch:2'],

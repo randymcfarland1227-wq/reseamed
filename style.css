@@ -1,4 +1,5 @@
 :root{
+  --gut:clamp(16px,3.2vw,56px);
   --canvas:#f3efe7; --paper:#fffdf8; --ink:#1b2230; --muted:#5d6676;
   --denim:#24406b; --denim-2:#2f5288; --denim-soft:#e1e7f0; --gold:#d99a2b; --gold-soft:#f8ecd2;
   --line:#ddd5c6; --ok:#3d7a4f; --ok-soft:#e3f0e6;
@@ -12,7 +13,7 @@ h1,h2,h3,.brand{font-family:Archivo,Inter,system-ui,sans-serif;font-weight:800;l
 button{font:inherit}
 
 /* Header: denim with a gold stitch line top and bottom */
-.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:22px 24px 26px;background:var(--denim);position:relative}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:22px var(--gut) 26px;background:var(--denim);position:relative}
 .top::before,.top::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--stitch)}
 .top::before{top:7px}
 .top::after{bottom:8px}
@@ -21,7 +22,7 @@ button{font:inherit}
 .top nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
 .top nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
 .top nav a:hover{color:var(--gold)}
-main{max-width:860px;margin:0 auto;padding:26px 20px 100px}
+main{padding:26px var(--gut) 100px}
 
 /* Stitched card: the motif used everywhere */
 .entry,.starter,.rules,.go-card,.step,.pat,.lib-tech .tg,.word,.pop-card{position:relative;background:var(--paper);border-radius:16px}
@@ -30,8 +31,9 @@ main{max-width:860px;margin:0 auto;padding:26px 20px 100px}
 
 /* Library */
 .hero h1{font-size:36px;margin:6px 0 6px}
-.hero p{color:var(--muted);margin:0 0 22px;max-width:640px}
-.lib{display:grid;gap:14px}
+.hero p{color:var(--muted);margin:0 0 22px}
+.lib{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.lib-extra{display:grid;gap:0 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
 .entry{display:grid;grid-template-columns:68px 1fr auto;gap:18px;align-items:center;padding:20px 22px;text-decoration:none;color:inherit;transition:transform .12s}
 .entry:hover{transform:translateY(-2px)}
 .entry:hover::after{border-color:var(--gold)}
@@ -89,7 +91,7 @@ ul.need{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
 ul.need li{background:var(--paper);border-radius:12px;padding:12px 16px}
 ul.need li b{display:block}
 ul.need li span{color:var(--muted);font-size:15px}
-.settings{display:grid;gap:8px}
+.settings{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .set{display:grid;grid-template-columns:130px 1fr;gap:2px 16px;background:var(--paper);border-radius:12px;padding:12px 16px}
 .set small{grid-row:span 2;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;padding-top:3px}
 .set span{color:var(--muted);font-size:15px}
@@ -120,6 +122,18 @@ ol.step-list .done .num{background:var(--ok);border:0;color:#fff}
 ol.step-list .done a span:nth-child(2){color:var(--muted)}
 ol.step-list .go{color:var(--muted);font-size:22px;line-height:1}
 section.block > .btn.ghost{margin-top:16px}
+.ov-side > section.block:first-child, .ov-main{margin-top:26px}
+@media (min-width:1000px){
+  .ov{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 44px;align-items:start}
+  .ov ul.need{grid-template-columns:1fr 1fr}
+  .step-intro{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 16px;align-items:stretch}
+  .step-intro > div{margin-bottom:14px}
+  ol.actions>li.has-fig{grid-template-columns:40px minmax(0,1fr) minmax(300px,40%)}
+  ol.actions p{font-size:18px}
+}
+@media (min-width:1500px){
+  ol.actions>li.has-fig{grid-template-columns:40px minmax(0,1fr) minmax(360px,44%)}
+}
 
 /* Buttons */
 .btn{display:inline-block;background:var(--denim);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;align-self:flex-start;margin-top:6px}
@@ -134,7 +148,9 @@ section.block > .btn.ghost{margin-top:16px}
 .step-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .phase-tag{color:var(--gold)}
 .count{color:var(--muted)}
-.step h1{font-size:30px;margin:8px 0 16px}
+.step h1{font-size:32px;margin:8px 0 16px}
+.step h3.xh{font-size:18px;color:var(--denim);margin:22px 0 10px}
+.step .pats{margin-bottom:4px}
 .whybox,.tipbox,.needbox{border-radius:12px;padding:14px 18px;margin:0 0 14px}
 .whybox{background:var(--gold-soft);border-left:4px solid var(--gold)}
 .tipbox{background:var(--ok-soft);border-left:4px solid var(--ok);margin:18px 0 0}
@@ -170,7 +186,7 @@ ol.actions p{margin:4px 0 0;font-size:17px}
 .pop-card a{font-weight:600;font-size:15px;position:relative;z-index:1}
 .pop-card .x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--muted);z-index:1}
 .fig.gloss{display:block;margin:0 0 10px;max-width:300px}
-.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .word{padding:18px 20px}
 .word h3{margin:0 0 4px;font-size:18px}
 .word p{margin:0 0 8px;font-size:15px}

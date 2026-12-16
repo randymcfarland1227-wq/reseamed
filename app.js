@@ -35,84 +35,123 @@ function progress(p) {
   return { n, done };
 }
 
+/* ---------- shared bits ---------- */
+const stepText = (s, st) => (typeof s.do === 'function' ? s.do(st) : s.do).map((a) => (Array.isArray(a) ? a : [a, null]));
+const lastStep = (p) => store.get('at:' + doneKey(p), 0);
+const techChips = (ids) => (ids || []).map(techById).filter(Boolean)
+  .map((t) => `<a href="#tech-${t.id}">${esc(t.name)}</a>`).join('');
+function stitchBar(n, doneSet, at, id) {
+  return `<div class="stitchbar" role="img" aria-label="${doneSet.size} of ${n} steps done">${Array.from({ length: n }, (_, i) =>
+    `<a href="#${id}/${i + 1}" class="${doneSet.has(i) ? 'd' : ''}${i === at ? ' at' : ''}" title="Step ${i + 1}"></a>`).join('')}</div>`;
+}
+
 /* ---------- library ---------- */
 function renderLibrary() {
   document.title = 'Reseamed';
   const rows = PROJECTS.map((p) => {
     const { n, done } = progress(p);
-    const fields = Object.entries(p.fields).map(([k, v]) => `<span>${k}: <b>${esc(v)}</b></span>`).join('');
+    const fields = Object.entries(p.fields).map(([k, v]) => `<span>${esc(k)}: <b>${esc(v)}</b></span>`).join('');
     return `<a class="entry" href="#${p.id}">
       <div class="icon">${ICONS[p.icon]}</div>
       <div><h2>${esc(p.name)}</h2><div class="sub">${esc(p.sub)}</div><div class="fields">${fields}</div></div>
-      <div class="prog">${done ? `${done} of ${n} steps` : `${n} steps`}<div class="bar"><i style="width:${(done / n) * 100}%"></i></div></div>
+      <div class="prog">${done ? `${done} of ${n} steps done` : `${n} steps`}<div class="bar"><i style="width:${(done / n) * 100}%"></i></div></div>
     </a>`;
   }).join('');
   app.innerHTML = `
-    <div class="lib-head"><h1>The library</h1><p>Every project, fully planned. Open one and work top to bottom.</p></div>
+    <div class="hero"><h1>Pick a project.</h1>
+      <p>Each one starts with getting ready (supplies, machine settings, cutting, printing the pattern), then walks you through one step at a time, with a picture for each move and why it matters.</p></div>
     <div class="lib">${rows}</div>
-    <div class="lib-head" style="margin-top:34px"><h2>Techniques</h2><p>The core moves behind the steps, each with a diagram, how to do it, the usual mistake, and links to a tutorial and videos.</p></div>
-    ${techIndex()}
-    <div class="rules"><h2>House rules</h2><p class="note" style="margin:0 0 8px">The six habits behind every “Finish” note in the steps.</p>
-      <ol>${HOUSE_RULES.map(([a, b]) => `<li><b>${esc(a)}</b> <span>${esc(b)}</span></li>`).join('')}</ol></div>`;
+    <div class="starter">
+      <h2>New to sewing? Start here.</h2>
+      <p>Twenty minutes on scraps before your first project makes everything after it easier.</p>
+      <ol>
+        <li><a href="#tech-machine-setup">Set up and test the machine</a> <span>Thread it, wind a bobbin, check the stitches.</span></li>
+        <li><a href="#tech-straight-seam">Sew a straight seam</a> <span>The one skill every step uses.</span></li>
+        <li><a href="#tech-pressing">Iron a seam</a> <span>Why it matters as much as the sewing.</span></li>
+        <li><a href="#words">Sewing words</a> <span>Every term on this site, in plain English. In the steps, tap any underlined word.</span></li>
+      </ol>
+    </div>
+    <div class="rules"><h2>Six habits that make it look finished</h2>
+      <ol>${HOUSE_RULES.map(([a, b]) => `<li><b>${esc(a)}</b> <span>${esc(b)}</span></li>`).join('')}</ol></div>
+    <div class="lib-tech"><h2>All techniques</h2><p class="note">Each one has pictures, the steps, the usual mistake, and a tutorial and videos.</p>${techIndex()}</div>`;
 }
 
-/* ---------- project ---------- */
+/* ---------- project overview: get ready + step list ---------- */
 function renderProject(p) {
   document.title = p.name + ' · Reseamed';
   const path = pathOf(p), st = params(p);
   const doneSet = new Set(store.get(doneKey(p), []));
-  const glance = Object.entries(p.fields).map(([k, v]) => `<div><small>${k}</small>${esc(v)}</div>`).join('');
+  const steps = allSteps(p), n = steps.length;
+  const at = Math.min(lastStep(p), n - 1);
+  const glance = Object.entries(p.fields).map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join('');
 
   const switcher = p.paths ? `<div class="path-switch">${Object.entries(p.paths).map(([k, v]) =>
-    `<button data-path="${k}" class="${k === path ? 'on' : ''}">${esc(v)}</button>`).join('')}</div>` : '';
+    `<button data-path="${k}" class="${k === path ? 'on' : ''}">${esc(v)}</button>`).join('')}</div>
+    <p class="path-note">${esc(pick(p.pathNote, path))}</p>` : '';
 
   const inputs = p.params ? `<div class="inputs">${Object.entries(p.params).map(([k, v]) =>
     `<label>${esc(v.label)}${p.id === 'tote' ? ' (in)' : ''}<input type="number" step="${p.id === 'tote' ? 0.5 : 1}" min="1" data-param="${k}" value="${st[k]}"></label>`).join('')}
     <button class="reset" data-reset>Reset</button></div><p class="note">${esc(p.paramsNote)}</p>` : '';
 
   const cutRows = pick(p.cut, path)(st).map((r) =>
-    `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('');
-
-  let i = 0;
-  const phases = pick(p.phases, path).map(([title, steps]) => `<div class="phase">${esc(title)}</div><ol class="steps">${steps.map((s) => {
-    const idx = i++, done = doneSet.has(idx);
-    const d = typeof s.d === 'function' ? s.d(st) : s.d;
-    const how = typeof s.how === 'function' ? s.how(st) : s.how;
-    const chips = (s.tech || []).map(techById).filter(Boolean).map((t) => `<a href="#tech-${t.id}">${esc(t.name)}</a>`).join('');
-    return `<li class="${done ? 'done' : ''}"><input type="checkbox" data-step="${idx}" ${done ? 'checked' : ''} aria-label="Done">
-      <div><div class="t"><span class="n">${idx + 1}.</span> ${esc(s.t)}</div>${d ? `<p class="d">${esc(d)}</p>` : ''}
-      ${how ? `<details class="how" ${done ? '' : 'open'}><summary>Step by step</summary><div class="how-body"><ol>${how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol>${s.fig ? figureHTML(s.fig, st, 'in-step') : ''}</div></details>` : (s.fig ? figureHTML(s.fig, st, 'in-step') : '')}
-      ${s.f ? `<p class="f">${esc(s.f)}</p>` : ''}${chips ? `<div class="chips"><span>How to:</span>${chips}</div>` : ''}</div></li>`;
-  }).join('')}</ol>`).join('');
+    `<tr><td><b>${esc(r[0])}</b><small>${esc(r[1])}</small></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('');
 
   const pats = p.patterns.map((x) => {
     const pat = buildPattern(x.id, st), pages = tilePattern(pat).pages + 1;
-    return `<div class="pat"><h3>${esc(x.name)}</h3><p>${esc(x.desc)} ${pages} page${pages > 1 ? 's' : ''}, letter.</p>
-      <a class="btn" href="#print-${p.id}-${x.id}">Open printable</a></div>`;
+    return `<div class="pat"><h3>${esc(x.name)}</h3><p>${esc(x.desc)} ${pages} page${pages > 1 ? 's' : ''}.</p>
+      <a class="btn" href="#print-${p.id}-${x.id}">Open and print</a></div>`;
   }).join('');
 
+  let i = 0;
+  const list = pick(p.phases, path).map(([title, ss]) => `<div class="phase">${esc(title)}</div><ol class="step-list">${ss.map((s) => {
+    const idx = i++, done = doneSet.has(idx);
+    return `<li class="${done ? 'done' : ''}"><a href="#${p.id}/${idx + 1}"><span class="num">${done ? '✓' : idx + 1}</span><span>${esc(s.t)}</span><span class="go">›</span></a></li>`;
+  }).join('')}</ol>`).join('');
+
+  const started = doneSet.size > 0 || at > 0;
+  const cta = doneSet.size === n
+    ? `<a class="btn big" href="#${p.id}/1">All done. Look back through the steps</a>`
+    : `<a class="btn big" href="#${p.id}/${started ? at + 1 : 1}">${started ? `Pick up at step ${at + 1}` : 'Start step 1'} →</a>`;
+
+  const settings = pick(p.settings, path).map(([k, v, why]) =>
+    `<div class="set"><small>${esc(k)}</small><b>${esc(v)}</b><span>${linkTerms(esc(why), new Set())}</span></div>`).join('');
+
   app.innerHTML = `
-    <a class="back" href="#library">← Library</a>
-    <div class="p-head"><h1>${esc(p.name)}</h1><p class="sub">${esc(p.sub)}</p></div>
+    <a class="back" href="#library">← All projects</a>
+    <div class="p-head"><div class="icon">${ICONS[p.icon]}</div><div><h1>${esc(p.name)}</h1><p class="sub">${esc(p.sub)}</p></div></div>
     ${switcher}
     <div class="glance">${glance}</div>
-    <div class="why">${esc(pick(p.why, path))}</div>
-    ${p.settings ? `<div class="settings">${pick(p.settings, path).map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join('')}</div>` : ''}
-    <section class="block"><h2>What you need</h2><ul class="need">${pick(p.need, path).map(([a, b]) => `<li><b>${esc(a)}</b>${b ? ` <span>· ${esc(b)}</span>` : ''}</li>`).join('')}</ul></section>
-    <section class="block"><h2>Cut list</h2>${inputs}
-      <table class="cut"><thead><tr><th>Piece</th><th>From</th><th>Qty</th><th>Size</th><th>Note</th></tr></thead><tbody>${cutRows}</tbody></table></section>
-    <section class="block"><h2>Steps</h2>${LEGEND}${phases}</section>
-    <section class="block pats-wrap"><h2>Patterns</h2><div class="pats">${pats}</div>
-      <p class="note">Print at 100% (“Actual size”) and check the 2″ test square before cutting.</p>
-      <button class="btn ghost" data-print-steps>Print these steps</button></section>`;
+    <div class="go-card">${stitchBar(n, doneSet, -1, p.id)}<div class="go-row"><span>${doneSet.size ? `${doneSet.size} of ${n} steps done` : `${n} steps, one at a time`}</span>${cta}</div></div>
 
-  app.querySelectorAll('[data-step]').forEach((cb) => cb.addEventListener('change', () => {
-    const set = new Set(store.get(doneKey(p), []));
-    cb.checked ? set.add(+cb.dataset.step) : set.delete(+cb.dataset.step);
-    store.set(doneKey(p), [...set]);
-    const li = cb.closest('li'); li.classList.toggle('done', cb.checked);
-    const det = li.querySelector('details.how'); if (det) det.open = !cb.checked;
-  }));
+    <section class="block"><h2><span class="sn">1</span>What makes it look finished</h2>
+      <ul class="finished">${pick(p.finished, path).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
+
+    <section class="block"><h2><span class="sn">2</span>Get ready</h2>
+      <div class="callout">First time at the machine? Do <a href="#tech-machine-setup">set up and test the machine</a> and <a href="#tech-straight-seam">sew a straight seam</a> on scraps first. Underlined words like <button type="button" class="term" data-term="rst">right sides together</button> explain themselves when you tap them.</div>
+
+      <h3>What you need</h3>
+      <ul class="need">${pick(p.need, path).map(([a, b]) => `<li><b>${esc(a)}</b>${b ? `<span>${esc(b)}</span>` : ''}</li>`).join('')}</ul>
+
+      <h3>Set up your machine</h3>
+      <div class="settings">${settings}</div>
+
+      <h3>${p.params ? 'Your sizes and cut list' : 'Cut list'}</h3>
+      ${inputs}
+      <div class="table-wrap"><table class="cut"><thead><tr><th>Piece</th><th>How many</th><th>Size</th><th>Note</th></tr></thead><tbody>${cutRows}</tbody></table></div>
+
+      <h3>Print your patterns</h3>
+      <div class="pats">${pats}</div>
+      <ol class="print-tips"><li>In the print window, set scale to <b>100%</b> or <b>Actual size</b>, not “Fit to page”.</li>
+        <li>Measure the test square on page 1. It must be exactly 2″, or every piece will be off.</li>
+        <li>For big pieces, tape the pages together using the map on page 1.</li></ol>
+    </section>
+
+    <section class="block"><h2><span class="sn">3</span>Make it, step by step</h2>
+      <p class="note" style="margin-top:-4px">Tap a step to open it. Each one shows why it matters, what to have in hand, and one move at a time with a picture.</p>
+      ${list}
+      <a class="btn ghost" href="#${p.id}/all">See every step on one page (to print)</a>
+    </section>`;
+
   app.querySelectorAll('[data-path]').forEach((b) => b.addEventListener('click', () => { store.set('path:' + p.id, b.dataset.path); renderProject(p); }));
   app.querySelectorAll('[data-param]').forEach((inp) => inp.addEventListener('change', () => {
     const saved = store.get('params:' + p.id, {}); saved[inp.dataset.param] = inp.value;
@@ -120,11 +159,86 @@ function renderProject(p) {
   }));
   const reset = app.querySelector('[data-reset]');
   if (reset) reset.addEventListener('click', () => { store.set('params:' + p.id, {}); renderProject(p); });
-  app.querySelector('[data-print-steps]').addEventListener('click', () => {
-    app.querySelectorAll('details.how').forEach((x) => { x.open = true; });
-    document.body.classList.add('printing-project'); window.print(); document.body.classList.remove('printing-project');
-  });
 }
+
+/* ---------- one step ---------- */
+function stepHTML(p, s, idx, n, st, phase) {
+  const used = new Set();
+  const T = (txt) => linkTerms(esc(txt), used);
+  const acts = stepText(s, st);
+  const hasFig = acts.some(([, f]) => f);
+  const chips = techChips(s.tech);
+  return `<article class="step">
+    <div class="step-top"><span class="phase-tag">${esc(phase)}</span><span class="count">Step ${idx + 1} of ${n}</span></div>
+    <h1>${esc(s.t)}</h1>
+    <div class="whybox"><b>Why this matters</b><p>${T(s.why)}</p></div>
+    ${s.need ? `<div class="needbox"><b>Have ready</b><ul>${s.need.map((x) => `<li>${T(x)}</li>`).join('')}</ul></div>` : ''}
+    ${hasFig ? `<div class="key">${LEGEND}</div>` : ''}
+    <ol class="actions">${acts.map(([txt, fig], k) => `<li class="${fig ? 'has-fig' : ''}">
+      <span class="an">${k + 1}</span><p>${T(txt)}</p>${fig ? figureHTML(fig, st, 'act') : ''}</li>`).join('')}</ol>
+    ${s.tip ? `<div class="tipbox"><b>For a finished look</b><p>${T(s.tip)}</p></div>` : ''}
+    ${chips ? `<div class="chips"><span>Want to see it done first?</span>${chips}</div>` : ''}
+  </article>`;
+}
+function phaseOf(p, idx) {
+  let i = 0;
+  for (const [title, ss] of pick(p.phases, pathOf(p))) { if (idx < i + ss.length) return title; i += ss.length; }
+  return '';
+}
+function renderStep(p, num) {
+  const st = params(p), steps = allSteps(p), n = steps.length;
+  const idx = Math.max(0, Math.min(n - 1, num - 1)), s = steps[idx];
+  store.set('at:' + doneKey(p), idx);
+  const doneSet = new Set(store.get(doneKey(p), []));
+  document.title = `Step ${idx + 1}: ${s.t} · ${p.name}`;
+  const last = idx === n - 1, done = doneSet.has(idx);
+  app.innerHTML = `
+    <div class="step-nav-top"><a class="back" href="#${p.id}">← ${esc(p.name)}${p.paths ? ` (${esc(p.paths[pathOf(p)])})` : ''}</a></div>
+    ${stitchBar(n, doneSet, idx, p.id)}
+    ${stepHTML(p, s, idx, n, st, phaseOf(p, idx))}
+    <div class="step-nav">
+      ${idx > 0 ? `<a class="btn ghost" href="#${p.id}/${idx}">← Back</a>` : '<span></span>'}
+      <button class="btn big" data-next>${last ? (done ? 'Back to the overview' : 'Done. Finish the project') : (done ? 'Next step →' : 'Done, next step →')}</button>
+    </div>
+    ${done ? `<p class="note center"><button class="linkish" data-undo>Mark this step not done</button></p>` : ''}`;
+  app.querySelector('[data-next]').addEventListener('click', () => {
+    doneSet.add(idx); store.set(doneKey(p), [...doneSet]);
+    location.hash = last ? '#' + p.id : `#${p.id}/${idx + 2}`;
+  });
+  const undo = app.querySelector('[data-undo]');
+  if (undo) undo.addEventListener('click', () => { doneSet.delete(idx); store.set(doneKey(p), [...doneSet]); renderStep(p, num); });
+}
+function renderAllSteps(p) {
+  const st = params(p), steps = allSteps(p), n = steps.length;
+  document.title = 'All steps · ' + p.name;
+  app.innerHTML = `<a class="back" href="#${p.id}">← ${esc(p.name)}</a>
+    <div class="all-head"><h1>${esc(p.name)}: every step</h1><button class="btn" onclick="window.print()">Print</button></div>
+    ${steps.map((s, i) => stepHTML(p, s, i, n, st, phaseOf(p, i))).join('')}`;
+}
+
+/* ---------- sewing words ---------- */
+function renderWords() {
+  document.title = 'Sewing words · Reseamed';
+  const list = [...GLOSSARY].sort((a, b) => a.name.localeCompare(b.name));
+  app.innerHTML = `<a class="back" href="#library">← All projects</a>
+    <div class="hero"><h1>Sewing words</h1><p>Every term the steps use, in plain English. In a step, tap any underlined word to see it here.</p></div>
+    <div class="words">${list.map((g) => `<div class="word" id="w-${g.id}"><h3>${esc(g.name)}</h3><p>${esc(g.def)}</p>${g.fig ? figureHTML(g.fig, {}, 'word') : ''}</div>`).join('')}</div>`;
+}
+const pop = document.createElement('div');
+pop.className = 'pop'; pop.hidden = true;
+document.body.appendChild(pop);
+function showTerm(id) {
+  const g = termById(id); if (!g) return;
+  pop.innerHTML = `<div class="pop-card" role="dialog" aria-label="${esc(g.name)}"><button class="x" aria-label="Close">×</button>
+    <h3>${esc(g.name)}</h3><p>${esc(g.def)}</p>${g.fig ? figureHTML(g.fig, {}, 'word') : ''}<a href="#words">All sewing words →</a></div>`;
+  pop.hidden = false;
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('.term');
+  if (t) { e.preventDefault(); showTerm(t.dataset.term); return; }
+  if (!pop.hidden && (e.target === pop || e.target.closest('.x') || e.target.closest('.pop a'))) pop.hidden = true;
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') pop.hidden = true; });
 
 /* ---------- techniques ---------- */
 function techIndex() {
@@ -151,10 +265,10 @@ function renderTechniques() {
 function renderTech(t) {
   document.title = t.name + ' · Reseamed';
   const uses = usedIn(t.id).map(({ p, path, nums }) =>
-    `<a href="#${p.id}" data-goto-path="${path || ''}" data-proj="${p.id}">${esc(p.name)}${path ? ` (${esc(p.paths[path])})` : ''}: step${nums.length > 1 ? 's' : ''} ${nums.join(', ')}</a>`).join('');
+    `<a href="#${p.id}/${nums[0]}" data-goto-path="${path || ''}" data-proj="${p.id}">${esc(p.name)}${path ? ` (${esc(p.paths[path])})` : ''}: step${nums.length > 1 ? 's' : ''} ${nums.join(', ')}</a>`).join('');
   const i = TECHNIQUES.indexOf(t), prev = TECHNIQUES[i - 1], next = TECHNIQUES[i + 1];
   app.innerHTML = `<a class="back" href="#techniques">← Techniques</a>
-    <div class="p-head"><h1>${esc(t.name)}</h1><p class="sub">${esc(t.when)}</p></div>
+    <div class="lib-head"><h1>${esc(t.name)}</h1><p>${esc(t.when)}</p></div>
     ${LEGEND}${figureHTML(t.id, {}, 'big')}
     <section class="block"><h2>How</h2><ol class="tech-steps">${t.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
       <p class="mistake"><b>Usual mistake:</b> ${esc(t.mistake)}</p></section>
@@ -191,12 +305,16 @@ function renderPrint(p, id) {
 /* ---------- router ---------- */
 function route() {
   document.body.classList.remove('sheets-mode');
+  pop.hidden = true;
   const h = location.hash.replace(/^#\/?/, '');
   const parts = h.startsWith('print-') ? ['print', ...h.slice(6).split('-')] : h.split('/').filter(Boolean);
   const find = (id) => PROJECTS.find((x) => x.id === id);
   if (h.startsWith('tech-') && techById(h.slice(5))) renderTech(techById(h.slice(5)));
   else if (h === 'techniques') renderTechniques();
+  else if (h === 'words') renderWords();
   else if (parts[0] === 'print' && find(parts[1])) renderPrint(find(parts[1]), parts[2]);
+  else if (find(parts[0]) && parts[1] === 'all') renderAllSteps(find(parts[0]));
+  else if (find(parts[0]) && +parts[1] > 0) renderStep(find(parts[0]), +parts[1]);
   else if (find(parts[0])) renderProject(find(parts[0]));
   else renderLibrary();
   window.scrollTo(0, 0);

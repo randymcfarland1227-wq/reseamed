@@ -332,3 +332,52 @@ function figureHTML(ref, st, cls = '') {
     `<figure class="pn${w > 160 ? ' wide' : ''}"><svg viewBox="0 0 ${w} ${r1(h)}" role="img" aria-label="${esc(cap)}">${defs}${svg}</svg><figcaption>${many ? `<b>${i + 1}</b> ` : ''}${esc(cap)}</figcaption></figure>`).join('')}</div>`;
 }
 const LEGEND = `<div class="legend"><span><i style="background:${C.a}"></i>Right side</span><span><i style="background:${C.aw}"></i>Wrong side</span><span><i class="ln" style="border-color:${C.st}"></i>Stitching</span><span><i class="ln" style="border-color:${C.fold}"></i>Fold</span></div>`;
+
+/* ---------------- beginner figures (round 3) ---------------- */
+Object.assign(FIGS, {
+  basics: () => [
+    ['Right side: the side that shows when it’s finished. Wrong side: the back. In these pictures, dark blue is right side, pale blue is wrong side.',
+      R(12, 20, 62, 72, C.a) + T(43, 60, 'right side', { c: '#fff', b: 1 }) + R(86, 20, 62, 72, C.aw) + T(117, 60, 'wrong side', { b: 1 })],
+    ['Right sides together: lay the two good sides face to face. You see the wrong sides on the outside while you sew.',
+      R(30, 26, 100, 70, C.a) + R(24, 18, 100, 70, C.aw) + T(74, 56, 'wrong side up', { c: C.mute }) + T(132, 104, 'right side underneath', { a: 'end', s: 8, c: C.mute })],
+    ['Seam allowance: the strip between the cut edge and the stitching. “Sew at ½″” means the stitching sits ½″ in from the edge.',
+      R(14, 22, 132, 70, C.aw) + SW('M120 22 V92') + `<line x1="120" y1="100" x2="146" y2="100" stroke="${C.ink}"/>` + A(133, 100, 146, 100) + A(133, 100, 120, 100) + T(133, 16, '½″', { b: 1 }) + T(74, 60, 'raw edge = the cut edge →', { s: 8, c: C.mute })],
+  ],
+  toteOpen: () => [
+    ['Cut each leg off straight across, just below the crotch.',
+      P('M40 6 H120 L124 40 L112 104 H88 L80 46 L72 104 H48 L36 40 Z', C.a) + `<path d="M34 42 H126" stroke="${C.st}" stroke-width="2"/>` + T(80, 38, 'cut here', { s: 8, c: '#fff', b: 1 })],
+    ['Cut up the inside seam of the leg (the inseam), right beside its stitching. Leave the outside seam alone.',
+      P('M50 6 H110 L106 104 H54 Z', C.a) + `<path d="M104 6 L100 104" stroke="${C.gold}" stroke-width="1.4" stroke-dasharray="3 2"/>` + `<path d="M58 6 L60 104" stroke="${C.st}" stroke-width="2"/>` +
+      T(40, 56, 'cut', { b: 1, c: C.st }) + T(126, 56, 'keep', { b: 1 })],
+    ['Cut the thick hem off, then open the leg out flat. The outside seam now runs down the middle like a stripe.',
+      P('M30 6 H130 L124 92 H36 Z', C.a) + R(36, 92, 88, 10, '#2c3f60') + `<path d="M30 91 H130" stroke="${C.st}" stroke-width="2"/>` + `<path d="M80 6 V92" stroke="${C.gold}" stroke-width="1.4" stroke-dasharray="3 2"/>` + T(140, 100, 'hem', { s: 8, a: 'start' })],
+  ],
+  totePocket: () => [
+    ['Pocket centered on one lining panel, its top 3½″ below the top edge. Sew around the sides and bottom, with a small triangle at each top corner.',
+      R(14, 8, 132, 96, C.bw) + R(56, 32, 48, 44, C.a) + SW('M58 32 V74 H102 V32') + SW('M58 32 L64 38 M102 32 L96 38') + `<line x1="50" y1="8" x2="50" y2="32" stroke="${C.ink}"/>` + A(50, 20, 50, 8) + A(50, 20, 50, 32) + T(44, 24, '3½″', { a: 'end', s: 8 })],
+  ],
+  toteTop: () => [
+    ['Roll the top seam so the lining sits just inside, about ⅛″ below the edge. From outside you only see denim.',
+      L('M60 100 V30 Q60 20 70 20 Q80 20 80 30 V100', C.a, 8) + L('M80 100 V36', C.b, 5) + A(110, 24, 86, 26) + T(114, 28, 'lining rolled in', { a: 'start', s: 8 })],
+    ['Two rows of stitching all the way round: ⅛″ from the top, then 1″ down. The 1″ row runs through the strap ends and holds them.',
+      R(10, 26, 140, 80, C.a) + `<path d="M58 6 V60 M102 6 V60" stroke="#2c3f60" stroke-width="12"/>` + SW('M10 29 H150') + SW('M10 44 H150') + T(152, 20, '⅛″', { a: 'end', s: 8, c: '#fff' }) + T(152, 56, '1″', { a: 'end', s: 8, c: '#fff' })],
+  ],
+  shirtPanels: () => [
+    ['Shirt fronts and backs sewn together into one big rectangle. Then the pattern goes on top, with the seams where you want them.',
+      [[10, 10, 70, 46], [80, 10, 70, 46], [10, 56, 70, 46], [80, 56, 70, 46]].map(([x, y, w, h]) => R(x, y, w, h, 'url(#rs-plaid)')).join('') + `<path d="M80 10 V102 M10 56 H150" stroke="${C.ink}" stroke-width="2"/>` +
+      P('M40 20 L30 26 L26 70 L24 96 H122 L120 70 L116 26 L106 20 Q73 32 40 20 Z', 'none', 'stroke="#fff" stroke-width="2" stroke-dasharray="5 3"')],
+  ],
+  setSleeve: () => [
+    ['Body opened flat, right side up. The top of the sleeve (its highest point) meets the shoulder seam. Pin along the armhole, then sew.',
+      P('M46 30 L20 38 V104 H140 V38 L114 30 Q80 44 46 30 Z', 'url(#rs-plaid)') + `<line x1="80" y1="36" x2="80" y2="104" stroke="${C.ink}" stroke-width="1.4"/>` +
+      P('M20 38 Q6 52 4 70 L20 78 Z', C.aw) + T(10, 92, 'sleeve', { s: 8 }) + `<circle cx="20" cy="38" r="3.5" fill="${C.st}"/>` + T(30, 22, 'shoulder seam', { s: 8, a: 'start' })],
+  ],
+  sideSeam: () => [
+    ['Hoodie inside out, folded at the shoulders. One long seam on each side: from the cuff, under the arm, down to the hem.',
+      P('M50 10 L10 30 L4 60 L24 66 L36 44 V104 H124 V44 L136 66 L156 60 L150 30 L110 10 Z', C.aw) + SW('M7 58 L36 44 V102') + SW('M153 58 L124 44 V102') + A(14, 80, 24, 70) + T(12, 92, 'start at cuff', { s: 8, a: 'start' })],
+  ],
+  quiltTrim: () => [
+    ['Square ruler on the interfaced tee, print centered (a touch high for a chest print). Cut around the ruler with the rotary cutter.',
+      R(10, 8, 140, 98, C.aw) + `<circle cx="80" cy="50" r="18" fill="${C.gold}"/>` + R(40, 16, 80, 80, 'rgba(255,255,255,.35)', 'stroke-width="2"') + `<path d="M40 16 V96 H120" stroke="${C.st}" stroke-width="2"/>` + T(80, 104, '12½″ ruler', { s: 8 })],
+  ],
+});

@@ -57,9 +57,9 @@ const PATTERNS = {
       ${notch(X(strapIn), Y(0))}${notch(X(strapOut), Y(0))}
       ${text(X(strapIn) - 0.1, Y(0.75), 'strap', 0.18)}
       ${grain(X(sw / 2 + 1.5), Y(3), Y(sh - 5))}
-      ${text(X(0.7), Y(1.6), 'TOTE · OUTER STRIP', 0.42, 'font-weight="700"')}
-      ${text(X(0.7), Y(2.15), `${inch(sw)} × ${inch(sh)} · Cut 4 (flip 2 so you get 2 lefts, 2 rights)`, 0.22)}
-      ${text(X(0.7), Y(2.5), '½″ seams included (dashed line = stitch line)', 0.22)}
+      ${text(X(0.7), Y(1.6), 'TOTE · OUTER STRIP (PIECES A & B)', 0.4, 'font-weight="700"')}
+      ${text(X(0.7), Y(2.15), `${inch(sw)} × ${inch(sh)} · Cut 2 UP (A1 Front-L, A2 Back-L) + 2 FLIPPED (B1 Front-R, B2 Back-R)`, 0.21)}
+      ${text(X(0.7), Y(2.5), '½″ seams included (dashed line = stitch line). Pair A1+B1 = Front, A2+B2 = Back.', 0.21)}
       <g transform="translate(${X(0.12)} ${Y(sh / 2)}) rotate(-90)">${text(-1.6, 0.18, 'CENTER SEAM EDGE', 0.2, 'font-weight="600"')}</g>
       <g transform="translate(${X(sw - 0.12)} ${Y(sh / 2 - 2)}) rotate(90)">${text(-1.2, 0.18, 'SIDE EDGE', 0.2, 'font-weight="600"')}</g>
       ${text(X(sw - c - 0.05), Y(sh - c - 0.25), `cut out ${inch(c)} square`, 0.18, 'text-anchor="end"')}

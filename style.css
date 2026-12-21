@@ -155,7 +155,7 @@ section.block > .btn.ghost{margin-top:16px}
 ol.actions{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:a}
 ol.actions>li{display:grid;grid-template-columns:36px 1fr;gap:4px 14px;align-items:start;padding:14px 0;border-top:1.5px dashed var(--line)}
 ol.actions>li:first-child{border-top:0}
-ol.actions>li.has-fig{grid-template-columns:36px 1fr 240px}
+ol.actions>li.has-fig{grid-template-columns:36px 1fr 190px}
 ol.actions .an{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--denim);color:#fff;font-weight:700;font-size:15px}
 ol.actions p{margin:4px 0 0;font-size:17px}
 .fig.act{margin:0;display:block;grid-template-columns:1fr}
@@ -232,11 +232,11 @@ ol.tech-steps li{margin:8px 0}
   .ov ul.need{grid-template-columns:1fr 1fr}
   .step-intro{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 16px;align-items:stretch}
   .step-intro > div{margin-bottom:14px}
-  ol.actions>li.has-fig{grid-template-columns:40px minmax(0,1fr) minmax(300px,40%)}
+  ol.actions>li.has-fig{grid-template-columns:40px minmax(0,1fr) 210px}
   ol.actions p{font-size:18px}
 }
 @media (min-width:1500px){
-  ol.actions>li.has-fig{grid-template-columns:40px minmax(0,1fr) minmax(360px,44%)}
+  ol.actions>li.has-fig{grid-template-columns:40px minmax(0,1fr) 230px}
 }
 @media (max-width:680px){
   body{font-size:16px}

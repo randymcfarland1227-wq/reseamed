@@ -148,6 +148,7 @@ function renderProject(p) {
         </section>
         <section class="block"><h2><span class="sn">2</span>What makes it look finished</h2>
           <ul class="finished">${pick(p.finished, path).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
+        ${p.overviewFig ? `<section class="block"><h2><span class="sn">★</span>All pieces at a glance</h2>${figureHTML(p.overviewFig, params(p))}</section>` : ''}
       </div>
       <section class="block ov-main"><h2><span class="sn">3</span>The steps, in order</h2>
         ${list}
@@ -176,6 +177,7 @@ function stepHTML(p, s, idx, n, st, phase) {
       ${s.need ? `<div class="needbox"><b>Have ready</b><ul>${s.need.map((x) => `<li>${T(x)}</li>`).join('')}</ul></div>` : ''}
     </div>
     ${extra}
+    ${s.overviewFig ? `<h3 class="xh">How the pieces fit together</h3>${figureHTML(s.overviewFig, st)}` : ''}
     ${s.cutList ? `<h3 class="xh">Cut list</h3>${cutTable(p, st)}` : ''}
     ${extra || s.cutList ? '<h3 class="xh">Do this</h3>' : ''}
     ${hasFig ? `<div class="key">${LEGEND}</div>` : ''}

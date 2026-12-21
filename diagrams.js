@@ -287,6 +287,35 @@ const FIGS = {
       P('M20 10 H140 V80 H128 V100 H32 V80 H20 Z', C.a) + `<line x1="80" y1="10" x2="80" y2="100" stroke="${C.ink}" stroke-width="1.6"/>` + SW('M83 10 V100') + SW('M89 10 V100') +
       `<path d="M50 10 V100 M112 10 V100" stroke="${C.gold}" stroke-width="1" stroke-dasharray="3 2" opacity=".8"/>`],
   ],
+  toteExploded: () => [
+    ['All pieces laid out in bag shape before sewing: L1 + R1 = Front, L2 + R2 = Back (cutouts on outer bottom corners, straight 19″ edges meeting in the middle), plus 2 straps and 2 lining panels.',
+      `<path d="M36 22 V10 Q36 6 42 6 H68 Q74 6 74 10 V22" fill="none" stroke="#2c3f60" stroke-width="4"/>` +
+      P('M14 26 H52 V98 H28 V80 H14 Z', C.a) + T(33, 56, 'L1', { c: '#fff', b: 1, s: 10 }) +
+      P('M58 26 H96 V80 H82 V98 H58 Z', C.a) + T(77, 56, 'R1', { c: '#fff', b: 1, s: 10 }) + T(55, 108, 'Front (L1+R1)', { s: 8, b: 1 }) +
+      `<path d="M132 22 V10 Q132 6 138 6 H164 Q170 6 170 10 V22" fill="none" stroke="#2c3f60" stroke-width="4"/>` +
+      P('M110 26 H148 V98 H124 V80 H110 Z', C.a) + T(129, 56, 'L2', { c: '#fff', b: 1, s: 10 }) +
+      P('M154 26 H192 V80 H178 V98 H154 Z', C.a) + T(173, 56, 'R2', { c: '#fff', b: 1, s: 10 }) + T(151, 108, 'Back (L2+R2)', { s: 8, b: 1 }) +
+      P('M212 22 H276 V76 H262 V94 H226 V76 H212 Z', C.b) + P('M206 28 H270 V82 H256 V100 H220 V82 H206 Z', C.bw) +
+      R(229, 44, 18, 18, C.a) + T(238, 108, 'Lining ×2 + Pkt', { s: 8, b: 1 }), 286, 114],
+  ],
+  toteJoin: () => [
+    ['Lay L1 (cutout bottom-left) and R1 (cutout bottom-right) good-sides up. Their straight 19″ center edges meet in the middle.',
+      P('M16 14 H74 V96 H34 V76 H16 Z', C.a) + T(46, 52, 'L1', { c: '#fff', b: 1, s: 11 }) +
+      P('M86 14 H144 V76 H126 V96 H86 Z', C.a) + T(114, 52, 'R1', { c: '#fff', b: 1, s: 11 }) +
+      `<path d="M114 10 Q80 -2 48 10" fill="none" stroke="${C.st}" stroke-width="1.5"/>` + A(54, 8, 46, 11, C.st)],
+    ['Flip R1 onto L1 like a book page (wrong side up). Cutouts stack on bottom-left; stitch ½″ down the straight 19″ right edge.',
+      P('M42 16 H106 V98 H62 V78 H42 Z', C.a) + P('M38 12 H102 V94 H58 V74 H38 Z', C.aw) +
+      SW('M95 12 V94') + T(68, 48, 'R1 on L1', { s: 9, b: 1 }) + T(130, 54, '← sew ½″', { s: 8, b: 1, c: C.st })],
+    ['Open flat and topstitch beside the center seam = Front. Repeat with L2 + R2 = Back.',
+      P('M20 14 H140 V76 H124 V96 H36 V76 H20 Z', C.a) + `<line x1="80" y1="14" x2="80" y2="96" stroke="${C.ink}" stroke-width="1.6"/>` +
+      SW('M83 14 V96') + SW('M88 14 V96') + T(50, 52, 'L1', { c: '#fff', b: 1 }) + T(110, 52, 'R1', { c: '#fff', b: 1 })],
+  ],
+  toteOuter: () => [
+    ['Stack Back onto Front (good sides together). Stitch Left side, Bottom tab, and Right side at ½″—leave Top and both 4½″ corner cutouts open.',
+      P('M22 18 H142 V78 H124 V98 H40 V78 H22 Z', C.a) + P('M18 14 H138 V74 H120 V94 H36 V74 H18 Z', C.aw) +
+      `<line x1="78" y1="14" x2="78" y2="94" stroke="${C.mute}" stroke-width="1"/>` +
+      SW('M24 14 V74') + SW('M132 14 V74') + SW('M36 88 H120') + T(78, 10, 'top open', { s: 8, b: 1 }) + T(78, 50, 'Back on Front', { s: 9, b: 1 })],
+  ],
   toteStraps: (st) => [
     [`Strap ends stick up 1½″ above the top edge, strap hanging down over the bag. Inner edges ${inch(st.gap / 2)} each side of the center seam.`,
       R(10, 30, 140, 76, C.a) + `<line x1="80" y1="30" x2="80" y2="106" stroke="${C.ink}" stroke-width="1.4"/>` +

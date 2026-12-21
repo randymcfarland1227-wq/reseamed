@@ -36,6 +36,7 @@ const PROJECTS = [
       G: { label: 'Bottom depth', def: 7 }, drop: { label: 'Strap drop', def: 11 },
     },
     editable: false, // one size: the Gap tote. These only feed the math.
+    overviewFig: 'toteExploded',
     finished: [
       'It’s lined, so no seam or cut edge shows inside or out.',
       'The outside seam of each jean leg becomes a matching stripe on the front and back.',
@@ -61,7 +62,7 @@ const PROJECTS = [
       const sw = (st.W + st.G + 1) / 2 + 0.5, sh = st.H + st.G / 2 + 1, pw = st.W + st.G + 1;
       const strapLen = Math.round((2 * st.drop + 3 + 4) * 2) / 2;
       return [
-        ['Outer strips (2 pairs)', 'Pant legs', 4, `${inch(sw)} × ${inch(sh)}`, 'Label 2 UP as A1/A2 (lefts) and 2 FLIPPED as B1/B2 (rights).'],
+        ['Outer strips (2 pairs)', 'Pant legs', 4, `${inch(sw)} × ${inch(sh)}`, 'Good-side up: label 2 with cutout on left as L1, L2 and 2 with cutout on right as R1, R2.'],
         ['or Outer panels (1 pair, 1 per leg)', 'Large or wide pant legs', 2, `${inch(pw)} × ${inch(sh)}`, 'Cut 1 solid panel per leg (or full leg width × 19″, matched to lining). Cut both bottom corners.'],
         ['Lining', 'Lining fabric', 2, `${inch(pw)} × ${inch(sh)}`, 'Cut the corner squares out too.'],
         ['Straps', 'Leftover leg', 2, `5″ × ${inch(strapLen)}`, 'Folds down to 1¼″ wide.'],
@@ -96,16 +97,16 @@ const PROJECTS = [
             'With the seam ripper, take one back pocket off whole. Cut the threads, not the fabric. It becomes the pocket inside the bag.',
           ],
           tip: 'Cut the hems off. They’re four layers thick and cause lumps and broken needles.' },
-        { t: 'Cut the outer panels (4 strips, or 2 solid panels).', cutList: true,
+        { t: 'Cut the outer panels (4 strips, or 2 solid panels).', cutList: true, overviewFig: 'toteExploded',
           why: 'Using 4 strips (2 lefts, 2 rights) puts a matching jean-seam stripe on front and back. Using 1 pair of large pants? Cut 1 solid panel per leg instead.',
           need: ['Printed outer strip pattern (or Corner pattern for 1-per-leg)', 'Chalk or tape for labels', 'Fabric scissors'],
           do: [
             ['1-pair shortcut (1 solid panel per leg): if each opened leg fits 28″ × 19″ (or your leg’s full flat width × 19″), cut 1 rectangle per leg, cut the 4½″ corner square out of BOTH bottom corners, and skip "Sew the strips into a front and a back" below.', 'toteLayout'],
             '4-strip version: lay one opened leg right side up with the grain arrow pointing down the length of the leg. Slide the pattern sideways until the outseam sits where you want the stripe.',
-            'Cut 2 strips printed side UP and label them A1 (Front-Left) and A2 (Back-Left). Flip the pattern printed side DOWN and cut 2 more; label them B1 (Front-Right) and B2 (Back-Right).',
+            'Cut 2 strips printed side UP (good-side up, their cutout is on the bottom-right: label them R1 and R2). Flip the pattern printed side DOWN and cut 2 more (cutout on bottom-left: label them L1 and L2).',
             'Snip the small strap marks (notches) at the top edge about ⅛″ deep, and cut out the 4½″ bottom corner square on each strip.',
           ],
-          tip: 'Label A1, A2, B1, B2 with chalk or masking tape right as you cut so you never mix up lefts and rights.' },
+          tip: 'Label L1, R1 (Front) and L2, R2 (Back) with chalk or masking tape right as you cut so you always know how they pair.' },
         { t: 'Cut the lining, straps and inner pocket.', cutList: true,
           why: 'The lining covers every seam inside, so the inside looks as good as the outside. Straps cut down the length of the leg won’t stretch when the bag is full.',
           need: ['Lining fabric', 'Corner pattern', 'Leftover leg fabric'],
@@ -130,17 +131,17 @@ const PROJECTS = [
           ] },
       ]],
       ['Sew', [
-        { t: 'Sew the strips into a front and a back (skip if 1 panel per leg).',
-          why: 'Joining A1 + B1 makes the Front, and A2 + B2 makes the Back. Skip this step if you cut 2 solid panels.',
-          need: ['Pieces A1, B1 (Front) and A2, B2 (Back)', 'Clips', 'Iron'], tech: ['straight-seam', 'pressing', 'topstitch'],
+        { t: 'Sew the strips into a front and a back (skip if 1 panel per leg).', overviewFig: 'toteExploded',
+          why: 'Joining L1 + R1 makes the Front, and L2 + R2 makes the Back. Skip this step if you cut 2 solid panels.',
+          need: ['Pieces L1, R1 (Front) and L2, R2 (Back)', 'Clips', 'Iron'], tech: ['straight-seam', 'pressing', 'topstitch'],
           do: [
-            ['Lay A1 and B1 right sides together along their straight CENTER SEAM EDGE (so the cut-out corners sit at the outer bottom). Clip every few inches.', 'straight-seam:1'],
-            ['Sew them together ½″ from the edge: keep the edge of the fabric on the ½″ line on the metal plate. Lock the stitches at both ends.', 'straight-seam:2'],
-            ['Iron the seam flat as it is. Then open the strips out and iron both seam allowances to the same side.', 'pressing:3'],
-            ['Turn it right side up. Topstitch two rows on the side the allowances went to: one ⅛″ from the seam, one ⅜″ from it, stitch length 3.5.', 'topstitch:2'],
-            'Do the same with A2 and B2 to make the Back. Iron its allowances the same way as the Front.',
+            ['Lay L1 (cutout bottom-left) and R1 (cutout bottom-right) good-sides UP side by side so their long 19″ straight edges meet in the middle.', 'toteJoin:1'],
+            ['Flip R1 left onto L1 like turning a book page (now good-sides together; both cutouts stack on bottom-left). Clip and sew ½″ down the straight 19″ right edge, locking both ends.', 'toteJoin:2'],
+            ['Iron the seam flat, then open L1 + R1 out flat and iron both seam allowances to one side.', 'pressing:3'],
+            ['Turn it right side up and topstitch two rows beside the center seam (⅛″ and ⅜″ away, stitch length 3.5). That’s your finished Front.', 'toteJoin:3'],
+            'Do the exact same thing with L2 and R2 to make the Back.',
           ],
-          tip: 'Lengthen the stitch to 3.5 before topstitching. Longer stitches look neater and more like store-bought.' },
+          tip: 'Cutouts always end up on the outer bottom corners—never in the center seam.' },
         { t: 'Make the two straps.',
           why: 'Folding the strip into four layers hides every cut edge and makes the strap thick enough to carry weight without stretching.',
           need: ['The two 5″ strap strips', 'Iron', 'Clips'], tech: ['strap', 'topstitch'],
@@ -157,7 +158,7 @@ const PROJECTS = [
           tech: ['straight-seam', 'thick-layers', 'pressing'],
           do: [
             'Set the stitch length back to 2.5.',
-            'Lay the front and back right sides together. Line up the center seams, the sides and the cut-out corners. Clip.',
+            ['Lay the completed Front and Back right sides together, lining up center seams, sides and cut-out corners. Clip.', 'toteOuter:1'],
             ['Sew down one side, across the bottom and up the other side, ½″ from the edge. Start and stop each seam at the edge of a cut-out square, and lock both ends.', 'box-corners:1'],
             ['Where the center seams cross at the bottom it’s 4 layers of denim. Slow down, and turn the handwheel by hand if the machine struggles.', 'thick-layers:3'],
             ['Iron the seams open, one allowance each way. A rolled towel inside the bag helps you reach.', 'pressing:2'],

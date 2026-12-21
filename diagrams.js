@@ -288,15 +288,28 @@ const FIGS = {
       `<path d="M50 10 V100 M112 10 V100" stroke="${C.gold}" stroke-width="1" stroke-dasharray="3 2" opacity=".8"/>`],
   ],
   toteExploded: () => [
-    ['All pieces laid out in bag shape before sewing: L1 + R1 = Front, L2 + R2 = Back (cutouts on outer bottom corners, straight 19″ edges meeting in the middle), plus 2 straps and 2 lining panels.',
-      `<path d="M36 22 V10 Q36 6 42 6 H68 Q74 6 74 10 V22" fill="none" stroke="#2c3f60" stroke-width="4"/>` +
-      P('M14 26 H52 V98 H28 V80 H14 Z', C.a) + T(33, 56, 'L1', { c: '#fff', b: 1, s: 10 }) +
-      P('M58 26 H96 V80 H82 V98 H58 Z', C.a) + T(77, 56, 'R1', { c: '#fff', b: 1, s: 10 }) + T(55, 108, 'Front (L1+R1)', { s: 8, b: 1 }) +
-      `<path d="M132 22 V10 Q132 6 138 6 H164 Q170 6 170 10 V22" fill="none" stroke="#2c3f60" stroke-width="4"/>` +
-      P('M110 26 H148 V98 H124 V80 H110 Z', C.a) + T(129, 56, 'L2', { c: '#fff', b: 1, s: 10 }) +
-      P('M154 26 H192 V80 H178 V98 H154 Z', C.a) + T(173, 56, 'R2', { c: '#fff', b: 1, s: 10 }) + T(151, 108, 'Back (L2+R2)', { s: 8, b: 1 }) +
-      P('M212 22 H276 V76 H262 V94 H226 V76 H212 Z', C.b) + P('M206 28 H270 V82 H256 V100 H220 V82 H206 Z', C.bw) +
-      R(229, 44, 18, 18, C.a) + T(238, 108, 'Lining ×2 + Pkt', { s: 8, b: 1 }), 286, 114],
+    ['3D bag map: each paper strip is ½ of a wall, so the full bag takes 4 outer strips (#1+#2 = Front, #3+#4 = Back) around an inner lining bag (2 double-wide sheets or 4 template halves), plus 2 straps.',
+      // Left: Assembled 3D standing tote
+      `<path d="M36 28 C36 6, 62 6, 62 24" fill="none" stroke="#1e3a5f" stroke-width="3.2"/>` +
+      P('M14 34 L34 22 L84 27 L64 39 Z', C.bw) +
+      P('M14 34 L39 36.5 V98 L14 95.5 Z', C.a) + P('M39 36.5 L64 39 V100.5 L39 98 Z', '#3c5a82') +
+      P('M64 39 L84 27 V88.5 L64 100.5 Z', '#283f5e') +
+      `<path d="M26 42 V35 C26 12, 52 15, 52 38 V45" fill="none" stroke="#283f5e" stroke-width="3.5"/>` +
+      T(26, 68, '#1', { c: '#fff', b: 1, s: 8 }) + T(51, 70, '#2', { c: '#fff', b: 1, s: 8 }) + T(48, 111, '3D Tote', { s: 8, b: 1 }) +
+      // Right: 3D Exploded layers (Back #3+#4 -> Lining -> Front #1+#2)
+      `<path d="M108 48 L206 16 M174 55 L272 23" stroke="${C.mute}" stroke-width=".8" stroke-dasharray="2 2"/>` +
+      // Back (#3 + #4)
+      P('M206 16 L237 19 V69 L216 67 V56 L206 55 Z', '#5e7a9e') + T(222, 42, '#3', { c: '#fff', b: 1, s: 8 }) +
+      P('M241 19.5 L272 23 V60 L262 59 V70 L241 68 Z', '#5e7a9e') + T(256, 45, '#4', { c: '#fff', b: 1, s: 8 }) + T(255, 14, 'Back (#3+#4)', { s: 7.5, b: 1 }) +
+      // Inner Lining shell
+      P('M158 32 L222 39 V78 L211 77 V88 L169 84 V73 L158 72 Z', C.b) +
+      P('M146 37 L210 44 V83 L199 82 V93 L157 89 V78 L146 77 Z', C.bw) + T(178, 63, 'Lining bag', { s: 8, b: 1 }) +
+      // Front (#1 + #2)
+      `<path d="M127 50 C127 32, 155 35, 155 53" fill="none" stroke="#283f5e" stroke-width="3"/>` +
+      P('M108 48 L139 51 V102 L118 100 V89 L108 88 Z', C.a) + T(124, 74, '#1', { c: '#fff', b: 1, s: 8.5 }) +
+      SW('M141 51 V102') +
+      P('M143 51.5 L174 55 V92 L164 91 V103 L143 101 Z', C.a) + T(158, 77, '#2', { c: '#fff', b: 1, s: 8.5 }) +
+      T(141, 112, 'Front (#1+#2)', { s: 7.5, b: 1 }), 286, 116],
   ],
   toteJoin: () => [
     ['Lay L1 (cutout bottom-left) and R1 (cutout bottom-right) good-sides up. Their straight 19″ center edges meet in the middle.',
